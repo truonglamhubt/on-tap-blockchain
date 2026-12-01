@@ -562,6 +562,27 @@ const rawQuestions = [
         id: 41,
         group: "Nhóm B",
         question: "Quan sát trạng thái đề nghị giải ngân trong hình. Quy định yêu cầu đủ 2/3 chữ ký và chứng từ phải khớp mã băm. Hệ thống cần xử lý thế nào?",
+        visual: `<div class="q-visual-box">
+            <div class="q-visual-title">📋 TRẠNG THÁI ĐỀ NGHỊ GIẢI NGÂN #REQ-2026-08</div>
+            <div class="q-visual-grid">
+                <div class="q-v-row">
+                    <span class="q-v-label">Chữ ký Hội đồng thẩm định (Multi-sig 2/3):</span>
+                    <span class="q-v-badge ok">✓ 2/3 Đã phê duyệt (Đạt)</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Mã băm chứng từ đã công bố (On-chain):</span>
+                    <code class="q-v-code">8f4a9c2d...e21b70</code>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Mã băm tệp hóa đơn thực tế nộp lên:</span>
+                    <code class="q-v-code err">3c7d10fa...9a4f12</code>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Kết quả đối chiếu mã băm SHA-256:</span>
+                    <span class="q-v-badge err">✗ KHÔNG TRÙNG KHỚP</span>
+                </div>
+            </div>
+        </div>`,
         options: [
             "A. Giải ngân vì đã đủ số chữ ký.",
             "B. Thay mã băm đã công bố bằng mã băm mới để giải ngân.",
@@ -666,6 +687,49 @@ const rawQuestions = [
         id: 49,
         group: "Nhóm B",
         question: "Quan sát biểu đồ nhiệt độ của lô vaccine. Nhật ký có mã băm trùng với mã đã ghi nhận. Kết luận nào phù hợp nhất?",
+        visual: `<div class="q-visual-box">
+            <div class="q-visual-title">🌡️ BIỂU ĐỒ NHIỆT ĐỘ LÔ VACCINE (BATCH: VAC-2026-01)</div>
+            <svg viewBox="0 0 520 185" class="q-visual-svg" role="img" aria-label="Biểu đồ nhiệt độ lô vaccine">
+                <!-- Safe zone 2°C - 8°C (y from 65 to 125) -->
+                <rect x="48" y="65" width="445" height="60" fill="rgba(16, 185, 129, 0.14)" stroke="rgba(16, 185, 129, 0.4)" stroke-dasharray="4 4"/>
+                <text x="55" y="80" fill="#6ee7b7" font-size="10.5" font-weight="700">Vùng an toàn (2°C – 8°C)</text>
+                <!-- Grid lines -->
+                <line x1="48" y1="25" x2="493" y2="25" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+                <line x1="48" y1="65" x2="493" y2="65" stroke="rgba(244,63,94,0.55)" stroke-width="1.2" stroke-dasharray="5 3"/>
+                <line x1="48" y1="125" x2="493" y2="125" stroke="rgba(56,189,248,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="48" y1="150" x2="493" y2="150" stroke="rgba(148,163,184,0.45)" stroke-width="1.2"/>
+                <!-- Y-axis labels -->
+                <text x="40" y="29" fill="#94a3b8" font-size="10" text-anchor="end">12°C</text>
+                <text x="40" y="69" fill="#fda4af" font-size="10" font-weight="700" text-anchor="end">8°C</text>
+                <text x="40" y="129" fill="#7dd3fc" font-size="10" text-anchor="end">2°C</text>
+                <text x="40" y="154" fill="#94a3b8" font-size="10" text-anchor="end">0°C</text>
+                <!-- Data line: 0h(4.5°C->100), 4h(5.2°C->93), 8h(6.0°C->85), 12h(11.4°C->31), 16h(10.2°C->43), 20h(6.5°C->80), 24h(5.0°C->95) -->
+                <polyline fill="none" stroke="#38bdf8" stroke-width="2.8" points="70,100 138,93 206,85 274,31 342,43 410,80 478,95"/>
+                <!-- Points -->
+                <circle cx="70" cy="100" r="4" fill="#38bdf8"/>
+                <circle cx="138" cy="93" r="4" fill="#38bdf8"/>
+                <circle cx="206" cy="85" r="4" fill="#38bdf8"/>
+                <circle cx="274" cy="31" r="5.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="342" cy="43" r="5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="410" cy="80" r="4" fill="#38bdf8"/>
+                <circle cx="478" cy="95" r="4.5" fill="#10b981"/>
+                <!-- Alert labels -->
+                <text x="274" y="19" fill="#fda4af" font-size="10.5" font-weight="800" text-anchor="middle">11.4°C (Vượt ngưỡng!)</text>
+                <text x="478" y="84" fill="#6ee7b7" font-size="10" font-weight="700" text-anchor="middle">5.0°C</text>
+                <!-- X-axis labels -->
+                <text x="70" y="168" fill="#94a3b8" font-size="10" text-anchor="middle">0h</text>
+                <text x="138" y="168" fill="#94a3b8" font-size="10" text-anchor="middle">4h</text>
+                <text x="206" y="168" fill="#94a3b8" font-size="10" text-anchor="middle">8h</text>
+                <text x="274" y="168" fill="#fda4af" font-size="10" font-weight="700" text-anchor="middle">12h</text>
+                <text x="342" y="168" fill="#fda4af" font-size="10" font-weight="700" text-anchor="middle">16h</text>
+                <text x="410" y="168" fill="#94a3b8" font-size="10" text-anchor="middle">20h</text>
+                <text x="478" y="168" fill="#6ee7b7" font-size="10" text-anchor="middle">24h</text>
+            </svg>
+            <div class="q-visual-footer">
+                <span>Đối chiếu mã băm SHA-256 nhật ký cảm biến:</span>
+                <span class="q-v-badge ok">✓ Trùng khớp với On-chain</span>
+            </div>
+        </div>`,
         options: [
             "A. Lô đạt yêu cầu vì nhiệt độ cuối kỳ nằm trong ngưỡng.",
             "B. Nhật ký khớp với bản đã cam kết, nhưng lô cần cách ly để đánh giá sự cố vượt ngưỡng.",
@@ -809,6 +873,27 @@ const rawQuestions = [
         id: 60,
         group: "Nhóm B",
         question: "Quan sát kết quả xác minh văn bằng trong hình. Doanh nghiệp nên xử lý thế nào?",
+        visual: `<div class="q-visual-box">
+            <div class="q-visual-title">🎓 KẾT QUẢ XÁC MINH VĂN BẰNG SỐ (VERIFIER PORTAL)</div>
+            <div class="q-visual-grid">
+                <div class="q-v-row">
+                    <span class="q-v-label">Chữ ký số đơn vị cấp bằng (Issuer):</span>
+                    <span class="q-v-badge ok">✓ Hợp lệ</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Đối chiếu mã băm SHA-256 tài liệu:</span>
+                    <span class="q-v-badge ok">✓ Trùng khớp</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Thời hạn liên kết chia sẻ:</span>
+                    <span class="q-v-badge info">Còn hiệu lực (5 ngày)</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Trạng thái văn bằng trên sổ cái:</span>
+                    <span class="q-v-badge err">✗ ĐÃ THU HỒI (REVOKED)</span>
+                </div>
+            </div>
+        </div>`,
         options: [
             "A. Chấp nhận vì chữ ký hợp lệ.",
             "B. Không chấp nhận bản đã thu hồi; yêu cầu bản thay thế còn hiệu lực.",
@@ -928,6 +1013,23 @@ const rawQuestions = [
         id: 69,
         group: "Nhóm C",
         question: "Quan sát kết quả đo độ ẩm trong hình. Hợp đồng quy định ngưỡng tối đa 12% và ưu tiên kết quả kiểm định độc lập khi có tranh chấp. Các điều kiện khác đều đạt. Xử lý thế nào?",
+        visual: `<div class="q-visual-box">
+            <div class="q-visual-title">☕ KẾT QUẢ ĐO ĐỘ ẨM LÔ CÀ PHÊ (NGƯỠNG HỢP ĐỒNG: ≤ 12.0%)</div>
+            <div class="q-visual-grid">
+                <div class="q-v-row">
+                    <span class="q-v-label">Cảm biến A (Ghi nhận tại kho đi):</span>
+                    <span class="q-v-badge err">13.4% — Vượt ngưỡng ✗</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Cảm biến B (Ghi nhận vận chuyển):</span>
+                    <span class="q-v-badge ok">11.6% — Đạt chuẩn ✓</span>
+                </div>
+                <div class="q-v-row">
+                    <span class="q-v-label">Kết quả kiểm định độc lập (Bên thứ 3):</span>
+                    <span class="q-v-badge ok">✓ 11.5% — ĐẠT CHUẨN (Ưu tiên)</span>
+                </div>
+            </div>
+        </div>`,
         options: [
             "A. Lấy giá trị cao nhất làm kết luận dù hợp đồng quy định khác.",
             "B. Ghi nhận kết quả độc lập và giải ngân theo hợp đồng.",

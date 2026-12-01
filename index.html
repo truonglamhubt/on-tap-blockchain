@@ -567,6 +567,99 @@
             line-height: 1.55;
         }
 
+        /* Embedded Question Visuals (Diagrams / Status Cards) */
+        .q-visual-box {
+            background: rgba(4, 13, 26, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin: 0 0 16px 0;
+            box-shadow: inset 0 0 18px rgba(37, 99, 235, 0.14);
+        }
+        .q-visual-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .q-visual-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .q-v-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+            padding: 6px 10px;
+            background: rgba(15, 38, 70, 0.55);
+            border-radius: 8px;
+        }
+        .q-v-label {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .q-v-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84rem;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .q-v-code.err {
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.15);
+            border-color: rgba(244, 63, 94, 0.45);
+        }
+        .q-v-badge {
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .q-v-badge.ok {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+        }
+        .q-v-badge.err {
+            background: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.55);
+        }
+        .q-v-badge.info {
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+        .q-visual-svg {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            display: block;
+            margin: 6px auto 8px auto;
+        }
+        .q-visual-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
         .options-list {
             display: flex;
             flex-direction: column;
@@ -1837,6 +1930,7 @@
         // APPLICATION STATE
         // ==========================================
         let studentInfo = { name: "", mssv: "", className: "" };
+        let activeQuestions = [];
         let userAnswers = {};
         let flaggedQuestions = {};
         let triggeredMilestones = {};
@@ -1854,6 +1948,37 @@
         const EMAIL_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TEACHER_EMAIL}`;
         let lastSubmissionPayload = null;
         let lastMailtoHref = "";
+
+        // Xáo trộn câu hỏi theo từng nhóm (Fisher-Yates) để giữ nguyên bố cục 3 phần
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildActiveQuestions() {
+            if (!EXAM_CONFIG.shuffleQuestions) {
+                return [...rawQuestions];
+            }
+            const groupOrder = Object.keys(GROUP_META);
+            const grouped = {};
+            rawQuestions.forEach((q) => {
+                if (!grouped[q.group]) grouped[q.group] = [];
+                grouped[q.group].push(q);
+            });
+            const result = [];
+            groupOrder.forEach((g) => {
+                if (grouped[g]) result.push(...shuffleArray(grouped[g]));
+            });
+            // Append any group not listed in GROUP_META
+            Object.keys(grouped).forEach((g) => {
+                if (!groupOrder.includes(g)) result.push(...shuffleArray(grouped[g]));
+            });
+            return result;
+        }
 
         // ==========================================
         // 1. LOGIN & START EXAM
@@ -1884,6 +2009,7 @@
             document.getElementById("disp-student-name").innerText = studentInfo.name;
             document.getElementById("disp-student-mssv").innerText = studentInfo.mssv;
 
+            activeQuestions = buildActiveQuestions();
             renderExamQuestions();
             renderPalette();
             updateProgress();
@@ -1906,7 +2032,8 @@
 
             let currentGroup = "";
 
-            rawQuestions.forEach((q) => {
+            activeQuestions.forEach((q, idx) => {
+                const displayNum = idx + 1;
                 if (q.group !== currentGroup) {
                     currentGroup = q.group;
                     const meta = GROUP_META[currentGroup];
@@ -1937,7 +2064,7 @@
                 card.innerHTML = `
                     <div class="q-header">
                         <div class="q-header-left">
-                            <span class="q-badge">CÂU ${q.id}</span>
+                            <span class="q-badge">CÂU ${displayNum}</span>
                             <span class="q-part-tag">${q.group}</span>
                         </div>
                         <button type="button" class="btn-flag" id="flag-btn-${q.id}" onclick="toggleFlag(${q.id})">
@@ -1945,6 +2072,7 @@
                         </button>
                     </div>
                     <div class="q-title">${q.question}</div>
+                    ${q.visual ? q.visual : ""}
                     <div class="options-list">${optionsHtml}</div>
                 `;
 
@@ -1956,11 +2084,11 @@
             const grid = document.getElementById("palette-grid-container");
             grid.innerHTML = "";
 
-            rawQuestions.forEach((q) => {
+            activeQuestions.forEach((q, idx) => {
                 const btn = document.createElement("a");
                 btn.className = "palette-btn";
                 btn.id = `pal-${q.id}`;
-                btn.innerText = q.id;
+                btn.innerText = idx + 1;
                 btn.href = `#qcard-${q.id}`;
                 btn.onclick = () => {
                     if (window.innerWidth < 1024) togglePaletteDrawer(false);
@@ -2058,7 +2186,7 @@
 
             let visibleCount = 0;
 
-            rawQuestions.forEach((q) => {
+            activeQuestions.forEach((q) => {
                 const palBtn = document.getElementById(`pal-${q.id}`);
                 if (!palBtn) return;
 
@@ -2213,7 +2341,7 @@
                 groupStats[gKey] = { total: 0, correct: 0 };
             });
 
-            rawQuestions.forEach((q) => {
+            activeQuestions.forEach((q) => {
                 if (!groupStats[q.group]) groupStats[q.group] = { total: 0, correct: 0 };
                 groupStats[q.group].total++;
                 const ans = userAnswers[q.id];
@@ -2410,7 +2538,8 @@
 
             let shown = 0;
 
-            rawQuestions.forEach((q) => {
+            activeQuestions.forEach((q, idx) => {
+                const displayNum = idx + 1;
                 const userAns = userAnswers[q.id];
                 const isCorrect = userAns === q.answer;
                 const isUnanswered = !userAns;
@@ -2461,12 +2590,13 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span class="q-badge">CÂU ${q.id} • ${q.group}</span>
+                            <span class="q-badge">CÂU ${displayNum} • ${q.group}</span>
                             ${flagTag}
                         </div>
                         ${statusBadge}
                     </div>
                     <div class="q-title">${q.question}</div>
+                    ${q.visual ? q.visual : ""}
                     <div style="margin-bottom:10px;">${optsHtml}</div>
                     <div class="review-explanation">
                         💡 <strong>Giải thích chuẩn học thuật:</strong> ${highlightKeywords(q.explanation)}
