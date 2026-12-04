@@ -276,4 +276,616 @@
   </section>
 
   <!-- 6. GIAO DIỆN QUẢN TRỊ VIÊN -->
-  <section id="viewAdmin"
+  <section id="viewAdmin" class="card hidden">
+    <div class="quiz-topbar">
+      <div>
+        <h2 style="color:var(--primary-dark);">Bảng điều khiển Quản trị viên</h2>
+        <p id="adminModeNotice" style="font-size:0.85rem; color:var(--muted);">Tự động cập nhật danh sách sinh viên mỗi 15 giây</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="fetchAdminData()">Làm mới ngay</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="exportCSV()">Xuất Excel (CSV)</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">Thoát Admin</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" id="tabMonitor" class="tab-btn active" onclick="switchAdminTab('monitor')">Giám sát trực tiếp (<span id="countAll">0</span>)</button>
+      <button type="button" id="tabRequests" class="tab-btn" onclick="switchAdminTab('requests')">Yêu cầu mở khóa đáp án (<span id="countPending">0</span>)</button>
+    </div>
+
+    <div id="adminTabMonitor">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th><th>Họ và tên</th><th>Lớp</th><th>Chế độ</th>
+              <th>Tiến độ</th><th>Điểm</th><th>Trạng thái</th><th>Quyền đáp án</th><th>Cập nhật cuối</th>
+            </tr>
+          </thead>
+          <tbody id="adminMonitorBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="adminTabRequests" class="hidden">
+      <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-accent btn-sm" onclick="adminSetUnlock('ALL', 'APPROVED')">Mở khóa cho TẤT CẢ</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="adminSetUnlock('ALL', 'LOCKED')">Khóa lại TẤT CẢ</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th><th>Họ và tên</th><th>Lớp</th><th>Trạng thái quyền</th><th>Thao tác phê duyệt</th>
+            </tr>
+          </thead>
+          <tbody id="adminRequestsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Hệ thống hỗ trợ giảng dạy — ThS. Nguyễn Trường Lâm (HUBT)
+</footer>
+
+<div id="toast"></div>
+
+<script src="questions.js"></script>
+
+<script>
+  // =========================================================================
+  // CẤU HÌNH HỆ THỐNG
+  // =========================================================================
+  const API_URL = "https://script.google.com/macros/s/AKfycbzs_YUhThjD4-4xzSuVii-04tHPJ4ueBTf6R5b9hmwO6LC7q_ciVFZyxH1mShqG1cbH/exec";
+  const ADMIN_USER_DEFAULT = "Truonglamhubt";
+  const ADMIN_PASS_DEFAULT = "Truonglam2026";
+  const EXAM_MINUTES = 45;
+  const LOCAL_DB_KEY = "HUBT_QUIZ_STUDENTS_DB";
+
+  function isCloudReady() {
+    return API_URL && API_URL.startsWith("https://script.google.com/");
+  }
+
+  function loadNormalizedQuestions() {
+    const raw =
+      (typeof questions !== "undefined" ? questions : null) ||
+      (typeof quizData !== "undefined" ? quizData : null) ||
+      (typeof questionBank !== "undefined" ? questionBank : null) ||
+      window.questions || [];
+    return raw.map((item, idx) => {
+      const text = item.q || item.question || item.text || `Câu hỏi ${idx + 1}`;
+      const options = item.options || item.choices || [item.a, item.b, item.c, item.d].filter(Boolean);
+      let correct = item.ans ?? item.answer ?? item.correct ?? 0;
+      if (typeof correct === "string") {
+        const map = { A: 0, B: 1, C: 2, D: 3 };
+        correct = map[correct.trim().toUpperCase()] ?? Number(correct) ?? 0;
+      }
+      return {
+        id: idx, q: text, options: options, ans: correct,
+        exp: item.exp || item.explanation || item.giaiThich || "",
+        img: item.img || item.image || ""
+      };
+    });
+  }
+
+  const QUESTIONS = loadNormalizedQuestions();
+  let currentStudent = null;
+  let currentMode = "Ôn tập";
+  let currentIndex = 0;
+  let userAnswers = {};
+  let timerInterval = null;
+  let remainingSeconds = EXAM_MINUTES * 60;
+  let adminUser = "";
+  let adminPass = "";
+  let adminList = [];
+  let adminRefreshTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
+  }
+
+  function showView(viewId) {
+    ["viewLogin", "viewDashboard", "viewQuiz", "viewBank", "viewAdminLogin", "viewAdmin"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== viewId);
+    });
+  }
+
+  // =========================================================================
+  // BỘ NHỚ DỰ PHÒNG (LOCAL MODE) KHI CHƯA GẮN GOOGLE APPS SCRIPT
+  // =========================================================================
+  function getLocalDB() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "{}"); } catch { return {}; }
+  }
+  function saveLocalDB(db) {
+    localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+  }
+
+  async function callAPI(payload) {
+    if (isCloudReady()) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // Chạy chế độ Local để test ngay khi chưa dán API_URL
+    const db = getLocalDB();
+    const now = new Date().toLocaleString("vi-VN");
+    if (payload.action === "login") {
+      const maSV = payload.maSV.toUpperCase();
+      if (db[maSV]) {
+        if (db[maSV].hoTen.toLowerCase() !== payload.hoTen.toLowerCase()) {
+          return { status: "error", message: "Mã sinh viên không khớp với Họ tên đã đăng ký!" };
+        }
+        return { status: "success", student: db[maSV] };
+      }
+      db[maSV] = {
+        maSV, hoTen: payload.hoTen, lop: payload.lop || "",
+        cheDo: "Chưa chọn", cauHienTai: 0, dapAnDaChon: {},
+        diemSo: 0, trangThai: "Mới vào", quyenXemDapAn: "LOCKED", capNhatCuoi: now
+      };
+      saveLocalDB(db);
+      return { status: "success", student: db[maSV] };
+    }
+    if (payload.action === "syncProgress") {
+      const maSV = payload.maSV.toUpperCase();
+      if (db[maSV]) {
+        Object.assign(db[maSV], {
+          cheDo: payload.cheDo, cauHienTai: payload.cauHienTai,
+          dapAnDaChon: payload.dapAnDaChon, diemSo: payload.diemSo,
+          trangThai: payload.trangThai, capNhatCuoi: now
+        });
+        saveLocalDB(db);
+      }
+      return { status: "success" };
+    }
+    if (payload.action === "requestUnlock") {
+      const maSV = payload.maSV.toUpperCase();
+      if (db[maSV] && db[maSV].quyenXemDapAn !== "APPROVED") {
+        db[maSV].quyenXemDapAn = "PENDING";
+        db[maSV].capNhatCuoi = now;
+        saveLocalDB(db);
+      }
+      return { status: "success", quyenXemDapAn: db[maSV]?.quyenXemDapAn || "PENDING" };
+    }
+    if (payload.action === "adminGetAll") {
+      if (payload.adminUser !== ADMIN_USER_DEFAULT || payload.adminPass !== ADMIN_PASS_DEFAULT) {
+        return { status: "error", message: "Sai tài khoản hoặc mật khẩu quản trị!" };
+      }
+      return { status: "success", list: Object.values(db) };
+    }
+    if (payload.action === "adminSetUnlock") {
+      if (payload.adminUser !== ADMIN_USER_DEFAULT || payload.adminPass !== ADMIN_PASS_DEFAULT) {
+        return { status: "error", message: "Sai tài khoản hoặc mật khẩu quản trị!" };
+      }
+      Object.keys(db).forEach(k => {
+        if (payload.targetMaSV === "ALL" || k === payload.targetMaSV.toUpperCase()) {
+          db[k].quyenXemDapAn = payload.newStatus;
+        }
+      });
+      saveLocalDB(db);
+      return { status: "success" };
+    }
+    return { status: "error", message: "Action không hợp lệ" };
+  }
+
+  // =========================================================================
+  // ĐĂNG NHẬP & SẢNH SINH VIÊN
+  // =========================================================================
+  async function handleStudentLogin() {
+    const hoTen = document.getElementById("inpHoTen").value.trim();
+    const maSV = document.getElementById("inpMaSV").value.trim().toUpperCase();
+    const lop = document.getElementById("inpLop").value.trim();
+    const errEl = document.getElementById("loginError");
+    errEl.style.display = "none";
+
+    if (!hoTen || !maSV) {
+      errEl.textContent = "Vui lòng nhập đầy đủ Họ tên và Mã sinh viên.";
+      errEl.style.display = "block";
+      return;
+    }
+
+    const btn = document.getElementById("btnLogin");
+    btn.disabled = true;
+    btn.textContent = "Đang đồng bộ dữ liệu...";
+
+    try {
+      const res = await callAPI({ action: "login", maSV, hoTen, lop });
+      if (res.status !== "success") {
+        errEl.textContent = res.message || "Đăng nhập thất bại.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      currentStudent = res.student;
+      userAnswers = currentStudent.dapAnDaChon || {};
+      currentIndex = Math.min(currentStudent.cauHienTai || 0, Math.max(QUESTIONS.length - 1, 0));
+
+      document.getElementById("headerUserBadge").textContent = `${currentStudent.hoTen} (${currentStudent.maSV})`;
+      document.getElementById("headerUserBadge").classList.remove("hidden");
+      document.getElementById("btnLogout").classList.remove("hidden");
+
+      renderDashboard();
+      showView("viewDashboard");
+      showToast(isCloudReady() ? "Đã đồng bộ dữ liệu từ máy chủ!" : "Đăng nhập thành công (Chế độ lưu cục bộ)");
+    } catch (e) {
+      errEl.textContent = "Lỗi kết nối máy chủ. Hãy kiểm tra lại link API_URL.";
+      errEl.style.display = "block";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Vào hệ thống";
+    }
+  }
+
+  function renderDashboard() {
+    const answeredCount = Object.keys(userAnswers).length;
+    document.getElementById("dashWelcome").textContent = `Xin chào, ${currentStudent.hoTen}!`;
+    document.getElementById("dashProgressText").textContent =
+      `Mã SV: ${currentStudent.maSV} | Tiến độ đã lưu: ${answeredCount}/${QUESTIONS.length} câu (Đang ở câu ${currentIndex + 1})`;
+
+    const cardBank = document.getElementById("cardBank");
+    const bankIcon = document.getElementById("bankIcon");
+    const pill = document.getElementById("bankStatusPill");
+    const desc = document.getElementById("bankDesc");
+    const btn = document.getElementById("btnBankAction");
+
+    const status = currentStudent.quyenXemDapAn || "LOCKED";
+    if (status === "APPROVED") {
+      cardBank.classList.remove("locked");
+      bankIcon.textContent = "🔓";
+      pill.textContent = "Đã mở khóa";
+      pill.className = "status-pill pill-approved";
+      desc.textContent = "Giảng viên đã phê duyệt. Bạn có thể xem toàn bộ câu hỏi, đáp án đúng và giải thích.";
+      btn.textContent = "Mở Bộ câu hỏi & Đáp án";
+      btn.className = "btn btn-accent";
+      btn.disabled = false;
+    } else if (status === "PENDING") {
+      cardBank.classList.add("locked");
+      bankIcon.textContent = "⏳";
+      pill.textContent = "Đang chờ duyệt";
+      pill.className = "status-pill pill-pending";
+      desc.textContent = "Yêu cầu đã gửi tới Giảng viên. Bấm 'Cập nhật trạng thái' sau khi được phê duyệt.";
+      btn.textContent = "Đang chờ Giảng viên phê duyệt...";
+      btn.className = "btn btn-outline";
+      btn.disabled = true;
+    } else {
+      cardBank.classList.add("locked");
+      bankIcon.textContent = "🔒";
+      pill.textContent = "Đang khóa";
+      pill.className = "status-pill pill-locked";
+      desc.textContent = "Mục này đang bị khóa. Bấm nút bên dưới để gửi yêu cầu mở khóa tới trang Quản trị.";
+      btn.textContent = "Gửi yêu cầu mở khóa";
+      btn.className = "btn btn-outline";
+      btn.disabled = false;
+    }
+  }
+
+  async function refreshStudentStatus() {
+    if (!currentStudent) return;
+    const res = await callAPI({
+      action: "login", maSV: currentStudent.maSV, hoTen: currentStudent.hoTen, lop: currentStudent.lop
+    });
+    if (res.status === "success") {
+      currentStudent = res.student;
+      renderDashboard();
+      showToast("Đã cập nhật trạng thái mới nhất!");
+    }
+  }
+
+  async function handleBankAction() {
+    if (!currentStudent) return;
+    if (currentStudent.quyenXemDapAn === "APPROVED") {
+      renderQuestionBank();
+      showView("viewBank");
+      return;
+    }
+    const res = await callAPI({ action: "requestUnlock", maSV: currentStudent.maSV });
+    if (res.status === "success") {
+      currentStudent.quyenXemDapAn = res.quyenXemDapAn;
+      renderDashboard();
+      showToast("Đã gửi yêu cầu mở khóa tới Giảng viên!");
+    }
+  }
+
+  // =========================================================================
+  // LÀM BÀI & ĐỒNG BỘ
+  // =========================================================================
+  function startQuiz(mode) {
+    if (!QUESTIONS.length) {
+      showToast("Chưa tìm thấy dữ liệu trong file questions.js!");
+      return;
+    }
+    currentMode = mode;
+    document.getElementById("quizModeBadge").textContent = mode;
+    const timerEl = document.getElementById("quizTimer");
+    clearInterval(timerInterval);
+
+    if (mode === "Kiểm tra") {
+      remainingSeconds = EXAM_MINUTES * 60;
+      timerEl.classList.remove("hidden");
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) { clearInterval(timerInterval); finishQuiz(); }
+      }, 1000);
+    } else {
+      timerEl.classList.add("hidden");
+    }
+
+    showView("viewQuiz");
+    renderQuestion();
+    syncProgress("Đang làm");
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+    const s = String(remainingSeconds % 60).padStart(2, "0");
+    document.getElementById("quizTimer").textContent = `⏱ ${m}:${s}`;
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentIndex];
+    const total = QUESTIONS.length;
+    document.getElementById("quizCounter").textContent = `Câu ${currentIndex + 1} / ${total}`;
+    document.getElementById("quizProgressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+    const chosen = userAnswers[currentIndex];
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    let html = `<div class="question-text">Câu ${currentIndex + 1}: ${q.q}</div>`;
+    if (q.img) html += `<img src="${q.img}" alt="Hình minh họa" class="question-img" />`;
+
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      let cls = "option-btn";
+      if (chosen !== undefined) {
+        if (currentMode === "Ôn tập") {
+          if (i === q.ans) cls += " correct";
+          else if (i === chosen && chosen !== q.ans) cls += " wrong";
+        } else if (i === chosen) {
+          cls += " selected";
+        }
+      }
+      html += `<button type="button" class="${cls}" onclick="selectOption(${i})"><strong>${letters[i]}.</strong> <span>${opt}</span></button>`;
+    });
+    html += `</div>`;
+
+    if (currentMode === "Ôn tập" && chosen !== undefined) {
+      const isRight = chosen === q.ans;
+      html += `<div class="explanation-box">
+        <strong>${isRight ? "✅ Chính xác!" : `❌ Chưa đúng. Đáp án đúng là ${letters[q.ans]}.`}</strong>
+        ${q.exp ? `<div style="margin-top:6px;">${q.exp}</div>` : ""}
+      </div>`;
+    }
+
+    document.getElementById("questionContainer").innerHTML = html;
+    document.getElementById("btnPrev").disabled = currentIndex === 0;
+    document.getElementById("btnNext").disabled = currentIndex === total - 1;
+  }
+
+  function selectOption(optIdx) {
+    userAnswers[currentIndex] = optIdx;
+    renderQuestion();
+    syncProgress("Đang làm");
+  }
+
+  function changeQuestion(delta) {
+    const next = currentIndex + delta;
+    if (next >= 0 && next < QUESTIONS.length) {
+      currentIndex = next;
+      renderQuestion();
+      syncProgress("Đang làm");
+    }
+  }
+
+  function calculateScore() {
+    let correctCount = 0;
+    QUESTIONS.forEach((q, idx) => { if (userAnswers[idx] === q.ans) correctCount++; });
+    return Number(((correctCount / (QUESTIONS.length || 1)) * 10).toFixed(2));
+  }
+
+  async function syncProgress(trangThai = "Đang làm") {
+    if (!currentStudent) return;
+    const indicator = document.getElementById("syncStatus");
+    indicator.textContent = "◌ Đang lưu...";
+    try {
+      await callAPI({
+        action: "syncProgress",
+        maSV: currentStudent.maSV,
+        cheDo: currentMode,
+        cauHienTai: currentIndex,
+        dapAnDaChon: userAnswers,
+        diemSo: calculateScore(),
+        trangThai: trangThai
+      });
+      indicator.textContent = "● Đã đồng bộ";
+    } catch {
+      indicator.textContent = "⚠ Lỗi mạng";
+    }
+  }
+
+  async function finishQuiz() {
+    clearInterval(timerInterval);
+    const score = calculateScore();
+    await syncProgress("Đã nộp bài");
+    showToast(`Đã nộp bài! Điểm của bạn: ${score}/10`);
+    renderDashboard();
+    showView("viewDashboard");
+  }
+
+  async function exitQuizToDashboard() {
+    clearInterval(timerInterval);
+    await syncProgress("Tạm dừng");
+    renderDashboard();
+    showView("viewDashboard");
+  }
+
+  function sendExitBeacon() {
+    if (!currentStudent || !isCloudReady()) return;
+    const payload = JSON.stringify({
+      action: "syncProgress", maSV: currentStudent.maSV, cheDo: currentMode,
+      cauHienTai: currentIndex, dapAnDaChon: userAnswers, diemSo: calculateScore(),
+      trangThai: "Thoát giữa chừng"
+    });
+    navigator.sendBeacon(API_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
+  }
+  window.addEventListener("beforeunload", sendExitBeacon);
+
+  function renderQuestionBank() {
+    const keyword = (document.getElementById("bankSearch").value || "").toLowerCase();
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    const filtered = QUESTIONS.filter(q => q.q.toLowerCase().includes(keyword));
+    document.getElementById("bankList").innerHTML = filtered.map(q => `
+      <div class="bank-item">
+        <h4>Câu ${q.id + 1}: ${q.q}</h4>
+        ${q.img ? `<img src="${q.img}" class="question-img" style="max-height:200px; margin:8px 0;" />` : ""}
+        <div style="font-size:0.92rem; line-height:1.6;">
+          ${q.options.map((o, i) => `<div><strong>${letters[i]}.</strong> ${o}</div>`).join("")}
+        </div>
+        <div class="bank-ans">✅ Đáp án đúng: ${letters[q.ans]}. ${q.options[q.ans] || ""}</div>
+        ${q.exp ? `<div style="margin-top:6px; font-size:0.88rem; color:#475569;"><em>Giải thích:</em> ${q.exp}</div>` : ""}
+      </div>
+    `).join("") || "<p>Không tìm thấy câu hỏi phù hợp.</p>";
+  }
+
+  function logout() {
+    clearInterval(timerInterval);
+    currentStudent = null;
+    userAnswers = {};
+    document.getElementById("headerUserBadge").classList.add("hidden");
+    document.getElementById("btnLogout").classList.add("hidden");
+    showView("viewLogin");
+  }
+
+  // =========================================================================
+  // QUẢN TRỊ VIÊN (ADMIN: Truonglamhubt / Truonglam2026)
+  // =========================================================================
+  function showAdminLogin() {
+    document.getElementById("adminLoginError").style.display = "none";
+    showView("viewAdminLogin");
+  }
+  function cancelAdminLogin() { showView(currentStudent ? "viewDashboard" : "viewLogin"); }
+
+  async function handleAdminLogin() {
+    adminUser = document.getElementById("inpAdminUser").value.trim();
+    adminPass = document.getElementById("inpAdminPass").value.trim();
+    const errEl = document.getElementById("adminLoginError");
+    errEl.style.display = "none";
+
+    if (!adminUser || !adminPass) {
+      errEl.textContent = "Vui lòng nhập đủ Tài khoản và Mật khẩu.";
+      errEl.style.display = "block";
+      return;
+    }
+
+    const ok = await fetchAdminData();
+    if (ok) {
+      document.getElementById("adminModeNotice").textContent = isCloudReady()
+        ? "Đang đồng bộ trực tuyến từ Google Sheets (tự làm mới mỗi 15 giây)"
+        : "Đang chạy chế độ Local (hãy dán API_URL để theo dõi sinh viên từ nhiều máy khác nhau)";
+      showView("viewAdmin");
+      clearInterval(adminRefreshTimer);
+      adminRefreshTimer = setInterval(fetchAdminData, 15000);
+    } else {
+      errEl.textContent = "Sai tài khoản hoặc mật khẩu quản trị!";
+      errEl.style.display = "block";
+    }
+  }
+
+  async function fetchAdminData() {
+    try {
+      const res = await callAPI({ action: "adminGetAll", adminUser, adminPass });
+      if (res.status !== "success") return false;
+      adminList = res.list || [];
+      renderAdminTables();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderAdminTables() {
+    const totalQ = QUESTIONS.length || 1;
+    const pendingList = adminList.filter(s => s.quyenXemDapAn === "PENDING");
+    document.getElementById("countAll").textContent = adminList.length;
+    document.getElementById("countPending").textContent = pendingList.length;
+
+    const pillMap = {
+      LOCKED: `<span class="status-pill pill-locked">Đang khóa</span>`,
+      PENDING: `<span class="status-pill pill-pending">Chờ duyệt</span>`,
+      APPROVED: `<span class="status-pill pill-approved">Đã mở</span>`
+    };
+
+    document.getElementById("adminMonitorBody").innerHTML = adminList.map(s => {
+      const cau = (Number(s.cauHienTai) || 0) + 1;
+      const pct = Math.min(100, Math.round((cau / totalQ) * 100));
+      return `<tr>
+        <td><strong>${s.maSV}</strong></td><td>${s.hoTen}</td><td>${s.lop || "-"}</td><td>${s.cheDo}</td>
+        <td><div class="mini-progress"><span style="width:${pct}%"></span></div>Câu ${cau}/${totalQ}</td>
+        <td><strong>${s.diemSo}</strong></td><td>${s.trangThai}</td>
+        <td>${pillMap[s.quyenXemDapAn] || pillMap.LOCKED}</td>
+        <td style="font-size:0.8rem; color:var(--muted);">${s.capNhatCuoi || ""}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="9" style="text-align:center;">Chưa có sinh viên nào đăng nhập.</td></tr>`;
+
+    const sorted = [...adminList].sort((a, b) => (a.quyenXemDapAn === "PENDING" ? -1 : 1));
+    document.getElementById("adminRequestsBody").innerHTML = sorted.map(s => `
+      <tr>
+        <td><strong>${s.maSV}</strong></td><td>${s.hoTen}</td><td>${s.lop || "-"}</td>
+        <td>${pillMap[s.quyenXemDapAn] || pillMap.LOCKED}</td>
+        <td>
+          <button type="button" class="btn btn-accent btn-sm" onclick="adminSetUnlock('${s.maSV}', 'APPROVED')">Phê duyệt</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="adminSetUnlock('${s.maSV}', 'LOCKED')">Khóa lại</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="5" style="text-align:center;">Chưa có dữ liệu.</td></tr>`;
+  }
+
+  async function adminSetUnlock(targetMaSV, newStatus) {
+    const res = await callAPI({ action: "adminSetUnlock", adminUser, adminPass, targetMaSV, newStatus });
+    if (res.status === "success") {
+      showToast(newStatus === "APPROVED" ? "Đã phê duyệt mở khóa!" : "Đã khóa quyền xem đáp án!");
+      fetchAdminData();
+    }
+  }
+
+  function switchAdminTab(tab) {
+    document.getElementById("tabMonitor").classList.toggle("active", tab === "monitor");
+    document.getElementById("tabRequests").classList.toggle("active", tab === "requests");
+    document.getElementById("adminTabMonitor").classList.toggle("hidden", tab !== "monitor");
+    document.getElementById("adminTabRequests").classList.toggle("hidden", tab !== "requests");
+  }
+
+  function exportCSV() {
+    let csv = "\uFEFFMaSV,HoTen,Lop,CheDo,CauHienTai,DiemSo,TrangThai,QuyenXemDapAn,CapNhatCuoi\n";
+    adminList.forEach(s => {
+      csv += `"${s.maSV}","${s.hoTen}","${s.lop}","${s.cheDo}",${(Number(s.cauHienTai) || 0) + 1},${s.diemSo},"${s.trangThai}","${s.quyenXemDapAn}","${s.capNhatCuoi}"\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `bao-cao-sinh-vien-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  function logoutAdmin() {
+    clearInterval(adminRefreshTimer);
+    adminUser = ""; adminPass = "";
+    document.getElementById("inpAdminPass").value = "";
+    showView(currentStudent ? "viewDashboard" : "viewLogin");
+  }
+
+  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    showAdminLogin();
+  }
+</script>
+</body>
+</html>
