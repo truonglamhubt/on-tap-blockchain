@@ -718,18 +718,19 @@
 
         <div class="form-grid">
           <div class="field">
-            <label for="studentName">Họ và tên sinh viên (không bắt buộc khi luyện tập)</label>
-            <input type="text" id="studentName" placeholder="VD: Nguyễn Văn A" />
+            <label for="studentName">Họ và tên sinh viên <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="studentName" placeholder="VD: Nguyễn Văn A" oninput="clearHomeLoginError()" />
           </div>
           <div class="field">
-            <label for="studentId">Mã sinh viên</label>
-            <input type="text" id="studentId" placeholder="VD: 2722210123" />
+            <label for="studentId">Mã sinh viên <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="studentId" placeholder="VD: 2722210123" oninput="clearHomeLoginError()" />
           </div>
           <div class="field">
-            <label for="studentClass">Lớp</label>
-            <input type="text" id="studentClass" placeholder="VD: TH28.01" />
+            <label for="studentClass">Lớp <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="studentClass" placeholder="VD: TH28.01" oninput="clearHomeLoginError()" />
           </div>
         </div>
+        <div id="homeLoginError" class="hidden" style="margin-top:12px; padding:10px 14px; border-radius:10px; background:var(--danger-bg); color:var(--danger); font-weight:700; font-size:0.88rem;"></div>
 
         <div class="controls-bar">
           <div class="control-group">
@@ -986,7 +987,7 @@
 
     // Dán URL Web App Google Apps Script của thầy vào đây để đồng bộ 3 trang tính tiếng Việt:
     // DanhSachSinhVien | YeuCauMoKhoa | MaDaCap
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4N621U-M__0Pgjb5N0aedaS5IHdMGiwllXtfN3Pp8CV0qQzHXb9nbT9kyUGzPTsSw3Q/exec";
+    const APPS_SCRIPT_URL = "";
 
     const ADMIN_CREDENTIALS = {
       user: "Truonglamhubt",
@@ -1208,7 +1209,46 @@
       return { ...q, displayOptions: newOptions, displayAnswer: newAnswer };
     }
 
+    function clearHomeLoginError() {
+      const box = document.getElementById("homeLoginError");
+      if (box) {
+        box.textContent = "";
+        box.classList.add("hidden");
+      }
+    }
+
+    function validateStudentLogin() {
+      const nameEl = document.getElementById("studentName");
+      const idEl = document.getElementById("studentId");
+      const clsEl = document.getElementById("studentClass");
+      const errBox = document.getElementById("homeLoginError");
+
+      const name = (nameEl && nameEl.value.trim()) || "";
+      const mssv = (idEl && idEl.value.trim()) || "";
+      const className = (clsEl && clsEl.value.trim()) || "";
+
+      if (!name || !mssv || !className) {
+        let msg = "⚠️ Vui lòng nhập đầy đủ Họ và tên, Mã sinh viên và Lớp trước khi vào Luyện tập hoặc Thi thử!";
+        if (errBox) {
+          errBox.textContent = msg;
+          errBox.classList.remove("hidden");
+          errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          alert(msg);
+        }
+        if (!name && nameEl) nameEl.focus();
+        else if (!mssv && idEl) idEl.focus();
+        else if (!className && clsEl) clsEl.focus();
+        return false;
+      }
+
+      clearHomeLoginError();
+      saveJson("bc_ai_ui_student_profile_v1", { name, mssv, className });
+      return true;
+    }
+
     function startQuiz(mode, customPool = null) {
+      if (!validateStudentLogin()) return;
       const ch = document.getElementById("chapterSelect").value;
       const doShuffleQ = document.getElementById("shuffleQ").checked;
       const doShuffleOpt = document.getElementById("shuffleOpt").checked;
@@ -1943,6 +1983,12 @@
       if (savedTheme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
         document.getElementById("themeBtn").textContent = "☀️ Sáng";
+      }
+      const savedProfile = loadJson("bc_ai_ui_student_profile_v1", null);
+      if (savedProfile) {
+        if (savedProfile.name) document.getElementById("studentName").value = savedProfile.name;
+        if (savedProfile.mssv) document.getElementById("studentId").value = savedProfile.mssv;
+        if (savedProfile.className) document.getElementById("studentClass").value = savedProfile.className;
       }
       populateScopeDropdowns();
       updateHomeStats();
