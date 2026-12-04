@@ -848,7 +848,7 @@
             <span class="pill-status wait" id="resultUnlockBadge">Đang khóa</span>
           </div>
           <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
-            Sinh viên cần nhập mã mở khóa do Giảng viên cấp hoặc gửi yêu cầu mở khóa tới Thạc sĩ - Nguyễn Trường Lâm để xem chi tiết đáp án &amp; giải thích.
+            Sinh viên cần nhập mã mở khóa hãy gửi yêu cầu để xem chi tiết đáp án &amp; giải thích.
           </div>
           <div id="resultUnlockPanel" class="unlock-drawer" onclick="event.stopPropagation()">
             <div class="unlock-row">
@@ -887,7 +887,7 @@
             <span class="pill-status wait" id="studyUnlockStatusBadge">Đang khóa</span>
           </div>
           <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
-            Nhập mã mở khóa được Giảng viên cấp hoặc gửi yêu cầu mở khóa tới Thạc sĩ - Nguyễn Trường Lâm.
+            Nhập mã mở khóa hãy gửi yêu cầu mở khóa.
           </div>
           <div id="studyTopUnlockPanel" class="unlock-drawer" onclick="event.stopPropagation()">
             <div class="unlock-row">
@@ -1572,7 +1572,7 @@
       const msgEl = document.getElementById(msgTargetId);
       if (msgEl) {
         msgEl.style.color = "var(--blue-primary)";
-        msgEl.textContent = `📩 Đã gửi yêu cầu (${targetLabel}) tới Giảng viên (ThS. Nguyễn Trường Lâm). Vui lòng nhận mã từ trang Quản trị và nhập vào ô mở khóa.`;
+        msgEl.textContent = `📩 Đã gửi yêu cầu (${targetLabel}). Vui lòng nhận mã từ trang Quản trị và nhập vào ô mở khóa.`;
       }
     }
 
