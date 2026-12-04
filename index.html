@@ -839,9 +839,28 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <h3 style="color:var(--blue-primary);">Chi tiết bài làm &amp; Giải thích</h3>
-          <button type="button" class="btn btn-sm btn-amber" onclick="requestUnlockAllInReview()">🔓 Yêu cầu mở khóa tất cả giải thích</button>
+          <button type="button" class="btn btn-sm btn-amber" id="resultUnlockBtn" onclick="openResultUnlockHelper()">🔑 Yêu cầu mở khóa / Nhập mã</button>
         </div>
-        <div id="reviewList"></div>
+
+        <div id="resultUnlockBox" class="lock-card-box" onclick="toggleResultUnlockPanel(event)">
+          <div class="lock-card-header">
+            <span>🔒 Chi tiết bài làm &amp; Giải thích đang ở chế độ khóa — Nhấp để nhập mã mở khóa</span>
+            <span class="pill-status wait" id="resultUnlockBadge">Đang khóa</span>
+          </div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+            Sinh viên cần nhập mã mở khóa do Giảng viên cấp hoặc gửi yêu cầu mở khóa tới Thạc sĩ - Nguyễn Trường Lâm để xem chi tiết đáp án &amp; giải thích.
+          </div>
+          <div id="resultUnlockPanel" class="unlock-drawer" onclick="event.stopPropagation()">
+            <div class="unlock-row">
+              <input type="text" id="resultCodeInput" class="unlock-input" placeholder="Nhập mã mở khóa (VD: BC-QALL-...)" />
+              <button type="button" class="btn btn-sm btn-green" onclick="applyResultUnlockCode()">Mở khóa</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="requestUnlockAllInReview()">📩 Gửi yêu cầu tới Giảng viên</button>
+            </div>
+            <div id="resultUnlockMsg" class="unlock-feedback"></div>
+          </div>
+        </div>
+
+        <div id="reviewList" class="hidden"></div>
       </div>
     </section>
 
@@ -1618,9 +1637,61 @@
       }
     }
 
+    function toggleResultUnlockPanel(ev) {
+      if (ev && ev.target && ev.target.closest("#resultUnlockPanel")) return;
+      const panel = document.getElementById("resultUnlockPanel");
+      if (panel) panel.classList.toggle("open");
+    }
+
+    function openResultUnlockHelper() {
+      const box = document.getElementById("resultUnlockBox");
+      const panel = document.getElementById("resultUnlockPanel");
+      if (box) box.classList.remove("hidden");
+      if (panel) {
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     function requestUnlockAllInReview() {
-      const qNums = state.list.map(q => q.id).join(", ");
-      sendBankUnlockRequest(`Xem lại toàn bộ (${state.list.length} câu: ${qNums})`, 0, "sendStatus");
+      sendBankUnlockRequest(`Xem chi tiết bài làm & giải thích (${state.list.length} câu)`, 0, "resultUnlockMsg");
+    }
+
+    async function applyResultUnlockCode() {
+      const inp = document.getElementById("resultCodeInput");
+      const msgEl = document.getElementById("resultUnlockMsg");
+      if (!inp) return;
+      const codeVal = inp.value.trim().toUpperCase();
+      if (!codeVal) {
+        if (msgEl) {
+          msgEl.style.color = "var(--danger)";
+          msgEl.textContent = "Vui lòng nhập mã mở khóa!";
+        }
+        return;
+      }
+
+      const stu = getCurrentStudentIdentity();
+      const codesMap = loadJson(STORE_KEYS.codes, {});
+      let rec = codesMap[codeVal];
+
+      if (!rec && hasAppsScript()) {
+        const remote = await callAppsScriptGet(`action=checkCode&code=${encodeURIComponent(codeVal)}&questionId=0&mssv=${encodeURIComponent(stu.mssv)}`);
+        if (remote && remote.ok && remote.valid) {
+          rec = remote.record || { questionId: 0, mssv: stu.mssv };
+        }
+      }
+
+      if (rec && (!rec.mssv || rec.mssv === stu.mssv)) {
+        addUnlockedKeyForStudent("ALL_BANK");
+        if (msgEl) {
+          msgEl.style.color = "var(--success)";
+          msgEl.textContent = "✅ Mã hợp lệ! Đã mở khóa chi tiết bài làm & giải thích.";
+        }
+        showResult();
+      } else if (msgEl) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "❌ Mã mở khóa không hợp lệ hoặc không khớp Mã sinh viên.";
+      }
     }
 
     function showResult() {
@@ -1628,6 +1699,13 @@
       let correct = 0;
       const reviewEl = document.getElementById("reviewList");
       reviewEl.innerHTML = "";
+
+      const reviewUnlocked = isItemUnlocked("ALL_BANK");
+      const resUnlockBox = document.getElementById("resultUnlockBox");
+      const resUnlockBtn = document.getElementById("resultUnlockBtn");
+      if (resUnlockBox) resUnlockBox.classList.toggle("hidden", reviewUnlocked);
+      if (resUnlockBtn) resUnlockBtn.classList.toggle("hidden", reviewUnlocked);
+      reviewEl.classList.toggle("hidden", !reviewUnlocked);
 
       const score10Preview = ((state.list.filter((q, i) => state.answers[i] === q.displayAnswer).length / Math.max(1, state.list.length)) * 10).toFixed(2);
       syncStudentRecord(state.list.length, `${score10Preview} / 10`, true);
