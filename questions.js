@@ -1,15 +1,15 @@
 // ============================================================
-// CẤU HÌNH ĐỀ THI & NGÂN HÀNG CÂU HỎI (136 CÂU TỔNG HỢP)
-// Đã đối soát & bổ sung 64 câu đại cương từ file Word (bỏ 1 câu trùng ý về Gas).
+// CẤU HÌNH ĐỀ THI & NGÂN HÀNG CÂU HỎI (180 CÂU TỔNG HỢP - PHÂN CẤP ĐỘ)
+// Đã rà soát 6 buổi slide & bổ sung 44 câu (34 câu bám sát slide + 10 câu thực tế/xử lý hiểu lầm).
 // Bạn chỉ cần chỉnh sửa file này khi muốn đổi môn học, thời gian,
 // email nhận bài hoặc thêm/sửa/xóa câu hỏi.
 // ============================================================
 
 const EXAM_CONFIG = {
-    pageTitle: "Ôn Tập Blockchain 136 Câu (Tổng Hợp Toàn Học Phần) — ThS. Nguyễn Trường Lâm | HUBT",
+    pageTitle: "Ôn Tập Blockchain 180 Câu (Tổng Hợp Toàn Học Phần) — ThS. Nguyễn Trường Lâm | HUBT",
     schoolBadge: "Đại học Kinh doanh và Công nghệ Hà Nội • Khoa CNTT",
     courseTitle: "Tin học ứng dụng (Học phần 4 - Blockchain • Ôn tập Tổng hợp)",
-    shortCourseName: "HP4 Blockchain (Tổng hợp 136 câu)",
+    shortCourseName: "HP4 Blockchain (Tổng hợp 180 câu)",
     examTitle: "HỆ THỐNG THI TRẮC NGHIỆM BLOCKCHAIN",
     authorRole: "Biên tập và hệ thống hóa",
     authorName: "ThS. Nguyễn Trường Lâm",
@@ -36,6 +36,14 @@ const GROUP_META = {
     "Nhóm D": {
         title: "Nhóm D (64 câu): Kiến thức Đại cương Blockchain, Tiền mã hóa, Ví & Smart Contract",
         sub: "Bản chất DLT, Mật mã băm, P2P, PoW/PoS, Halving, Stablecoin, Ví nóng/lạnh, Seed Phrase & Smart Contract"
+    },
+    "Nhóm E": {
+        title: "Nhóm E (34 câu): Kiến thức Bám sát 6 Buổi Slide (Đã chuẩn hóa cập nhật 2026)",
+        sub: "Lịch sử & Nền tảng, Đặc điểm & Whale Wallet, Cấu trúc Khối & Lưu trữ, Tiền mã hóa & CBDC, Ví Cardano & Giao dịch UTXO"
+    },
+    "Nhóm F": {
+        title: "Nhóm F (10 câu): Câu hỏi Thực tế, Xử lý Hiểu lầm & Lựa chọn Mô hình/Bảo mật",
+        sub: "Phân biệt Bitcoin vs Blockchain, Chọn Public/Private/Consortium/CSDL, Bảo mật On-chain/Off-chain, Ví nóng/lạnh & Chống Phishing"
     }
 };
 
@@ -44,6 +52,7 @@ const rawQuestions = [
     {
         id: 1,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Thuật ngữ NFT viết tắt từ cụm từ tiếng Anh nào sau đây?",
         options: [
             "A. New Financial Token.",
@@ -57,6 +66,7 @@ const rawQuestions = [
     {
         id: 2,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trên mạng lưới Cardano, NFT được phân loại và xem là loại tài sản gì?",
         options: [
             "A. Tài sản gốc.",
@@ -70,6 +80,7 @@ const rawQuestions = [
     {
         id: 3,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trang web thám hiểm khối (Explorer) nào dùng để tra cứu Policy ID, Metadata và Fingerprint của NFT trên Cardano?",
         options: [
             "A. CardanoScan.io.",
@@ -83,6 +94,7 @@ const rawQuestions = [
     {
         id: 4,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Thành phần nào chứa các thông tin đính kèm NFT như Tên tác phẩm, Mô tả nội dung, Tên tác giả và thuộc tính?",
         options: [
             "A. IP Address.",
@@ -96,6 +108,7 @@ const rawQuestions = [
     {
         id: 5,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong ví Eternl dạng ví phần mềm có thiết lập mật khẩu chi tiêu, thông tin nào thường được dùng để mở khóa ký giao dịch gửi NFT?",
         options: [
             "A. Mật khẩu tài khoản dùng để đăng nhập explorer.",
@@ -109,6 +122,7 @@ const rawQuestions = [
     {
         id: 6,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Trong mô hình huy động vốn có sử dụng blockchain, mục tiêu chính của việc lưu trữ lịch sử giao dịch chung là gì?",
         options: [
             "A. Giúp chủ dự án tự điều chỉnh các khoản chi đã phát sinh.",
@@ -122,6 +136,7 @@ const rawQuestions = [
     {
         id: 7,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Blockchain hỗ trợ bảo toàn niềm tin trong huy động vốn thông qua đặc điểm nào?",
         options: [
             "A. Lịch sử giao dịch có thể đối chiếu, chứng từ có dấu nhận diện và quyền chi được kiểm soát.",
@@ -135,6 +150,7 @@ const rawQuestions = [
     {
         id: 8,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Mã băm của một chứng từ có chức năng chủ yếu nào sau đây?",
         options: [
             "A. Xác định người chịu trách nhiệm lập và phát hành hóa đơn.",
@@ -148,6 +164,7 @@ const rawQuestions = [
     {
         id: 9,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Chữ ký số trong quy trình phê duyệt khoản chi thể hiện điều gì?",
         options: [
             "A. Sự xác nhận của ngân hàng đối với số dư tài khoản dự án.",
@@ -161,6 +178,7 @@ const rawQuestions = [
     {
         id: 10,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong mô hình quản trị quỹ, hợp đồng yêu cầu ít nhất hai trong ba khóa ký độc lập phê duyệt khoản chi. Đây là cơ chế nào?",
         options: [
             "A. Phê duyệt đa chữ ký theo ngưỡng 2/3.",
@@ -174,6 +192,7 @@ const rawQuestions = [
     {
         id: 11,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Quỹ ký quỹ trong dự án huy động vốn có vai trò nào sau đây?",
         options: [
             "A. Tự động thanh toán mọi khoản chi khi chứng từ được tải lên.",
@@ -187,6 +206,7 @@ const rawQuestions = [
     {
         id: 12,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong cơ cấu quản trị một dự án huy động vốn, chủ dự án có trách nhiệm chính nào?",
         options: [
             "A. Kiểm tra độc lập mọi khoản chi và lập báo cáo kiểm toán.",
@@ -200,6 +220,7 @@ const rawQuestions = [
     {
         id: 13,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Vai trò của kiểm toán độc lập trong quản trị quỹ là gì?",
         options: [
             "A. Quan sát rủi ro, ghi nhận báo cáo và kiểm tra các tình huống bất thường.",
@@ -213,6 +234,7 @@ const rawQuestions = [
     {
         id: 14,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Khi xem xét một đề nghị giải ngân, hội đồng thẩm định có thể đưa ra những quyết định nào?",
         options: [
             "A. Từ chối, xóa chứng từ hoặc điều chỉnh số dư quỹ.",
@@ -226,6 +248,7 @@ const rawQuestions = [
     {
         id: 15,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong quản trị quỹ, việc ghi nhận thời điểm, giá trị, nơi nhận và người cho phép chi nhằm mục đích gì?",
         options: [
             "A. Thay thế việc kiểm tra chứng từ và xác minh nhà cung cấp.",
@@ -239,6 +262,7 @@ const rawQuestions = [
     {
         id: 16,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong kiến trúc y tế kết hợp ứng dụng công nghệ Blockchain, dữ liệu nào sau đây được lưu trữ ở lớp ngoài chuỗi (Off-chain)?",
         options: [
             "A. Dấu thời gian (Timestamp) xác nhận thời điểm ghi nhận nghiệp vụ.",
@@ -252,6 +276,7 @@ const rawQuestions = [
     {
         id: 17,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Hiện tượng các phần mềm y tế lưu trữ cơ sở dữ liệu đóng kín, rời rạc và thiếu chuẩn kết nối liên thông giữa các bệnh viện được gọi là gì?",
         options: [
             "A. Audit Trail (Vết kiểm toán hệ thống).",
@@ -265,6 +290,7 @@ const rawQuestions = [
     {
         id: 18,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong mô hình Lab hồ sơ y tế, cơ chế nào cho phép bệnh nhân chủ động cấp và thu hồi quyền xem hồ sơ?",
         options: [
             "A. Kiểm soát truy cập dựa trên mã băm hồ sơ.",
@@ -278,6 +304,7 @@ const rawQuestions = [
     {
         id: 19,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Hàm băm mật mã nào được sử dụng trong Lab y tế để tạo dấu vân tay số cho tệp bệnh án?",
         options: [
             "A. ECDSA.",
@@ -291,6 +318,7 @@ const rawQuestions = [
     {
         id: 20,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong mô hình kiến trúc Hybrid lưu trữ chuỗi lạnh vaccine, đâu là dữ liệu được quy định lưu trữ ở lớp ngoài chuỗi (Off-chain)?",
         options: [
             "A. Phiếu lô vaccine, tệp PDF, hình ảnh và nhật ký cảm biến nhiệt độ chi tiết.",
@@ -304,6 +332,7 @@ const rawQuestions = [
     {
         id: 21,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Thuật ngữ nào dùng để chỉ mã định danh lô vaccine do người quản lý tự đặt (ví dụ: VAC-2026-01) trong hệ thống theo dõi?",
         options: [
             "A. Fingerprint.",
@@ -317,6 +346,7 @@ const rawQuestions = [
     {
         id: 22,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Sự kiện giao dịch nào đánh dấu bước khởi đầu khi nhà sản xuất (Pharma A) khai báo thông tin lô vaccine và số lượng liều lên hệ thống?",
         options: [
             "A. QUALITY_DECISION.",
@@ -330,6 +360,7 @@ const rawQuestions = [
     {
         id: 23,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong Lab vaccine, khi ghi sự kiện SENSOR_COMMIT, dữ liệu nào đại diện cho nhật ký cảm biến được lưu trên chuỗi?",
         options: [
             "A. Mã băm SHA-256 của nhật ký cảm biến.",
@@ -343,6 +374,7 @@ const rawQuestions = [
     {
         id: 24,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Khi phát hiện lô vaccine có thời điểm vượt ngưỡng bảo quản, trước khi có kết luận kiểm định, cần thực hiện bước nào?",
         options: [
             "A. Kết luận hủy lô ngay mà không đánh giá sự cố.",
@@ -356,6 +388,7 @@ const rawQuestions = [
     {
         id: 25,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Kiểm toán viên cần sử dụng tập dữ liệu nào để dựng lại hành trình lô vaccine trong Lab?",
         options: [
             "A. Giao dịch kiểm định cuối cùng và địa chỉ ví kho.",
@@ -369,6 +402,7 @@ const rawQuestions = [
     {
         id: 26,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Trong mô hình quản lý văn bằng số, ba vai trò cốt lõi tham gia vào quy trình phát hành, lưu trữ và xác minh bao gồm những đối tượng nào?",
         options: [
             "A. Miner (Thợ đào), Node (Nút mạng) và Validator (Người xác thực).",
@@ -382,6 +416,7 @@ const rawQuestions = [
     {
         id: 27,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Theo kiến trúc hệ thống văn bằng số kết hợp (Hybrid), nội dung chi tiết của văn bằng, chữ ký số và hồ sơ nghiệp vụ thường được lưu trữ ở đâu?",
         options: [
             "A. Lưu trữ duy nhất trong bộ nhớ đệm (Cache) của trình duyệt web người dùng.",
@@ -395,6 +430,7 @@ const rawQuestions = [
     {
         id: 28,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Khóa nào trong hệ thống mật mã học khóa công khai được sử dụng bởi đơn vị cấp bằng (Issuer) để tạo ra chữ ký số xác thực cho văn bằng?",
         options: [
             "A. Khóa bí mật (Private Key).",
@@ -408,6 +444,7 @@ const rawQuestions = [
     {
         id: 29,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong quy trình xử lý sai sót văn bằng, khi một chứng chỉ bị phát hiện sai thông tin và được thay thế bằng bản mới, trạng thái của bản chứng chỉ cũ trên hệ thống sẽ được chuyển thành gì?",
         options: [
             "A. Đã thu hồi và không dùng để nộp hồ sơ.",
@@ -421,6 +458,7 @@ const rawQuestions = [
     {
         id: 30,
         group: "Nhóm A",
+        level: "Thông hiểu",
         question: "Trong mô hình mô phỏng hệ thống bỏ phiếu điện tử, bốn vai trò chính tham gia vào quy trình bầu cử bao gồm những đối tượng nào?",
         options: [
             "A. Người tổ chức bầu cử, Cử tri tham gia bỏ phiếu, Máy chủ xử lý phiếu và Kiểm toán viên.",
@@ -434,6 +472,7 @@ const rawQuestions = [
     {
         id: 31,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Để quét và mở nhanh trang web giao diện bầu cử trên thiết bị di động, hệ thống cung cấp phương tiện truy cập nào cho cử tri?",
         options: [
             "A. Mã nguồn hợp đồng thông minh hoặc địa chỉ triển khai hợp đồng trên mạng blockchain.",
@@ -447,6 +486,7 @@ const rawQuestions = [
     {
         id: 32,
         group: "Nhóm A",
+        level: "Nhận biết",
         question: "Trong cấu trúc dữ liệu tổng kết cuộc bầu cử, dữ liệu nào được đưa lên ghi nhận chính thức trên mạng lưới blockchain Cardano Preview?",
         options: [
             "A. Mã băm đại diện cho biên bản tổng kết kết quả bầu cử đã được xác nhận chính thức.",
@@ -462,6 +502,7 @@ const rawQuestions = [
     {
         id: 33,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Vì sao NFT được gọi là tài sản không thể thay thế tương đương?",
         options: [
             "A. Mỗi NFT chỉ được chuyển nhượng một lần.",
@@ -475,6 +516,7 @@ const rawQuestions = [
     {
         id: 34,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Lợi ích kỹ thuật cốt lõi khi Cardano hỗ trợ NFT dưới dạng Native Asset là gì?",
         options: [
             "A. Tài sản được theo dõi và chuyển giao trực tiếp ở cấp giao thức.",
@@ -488,6 +530,7 @@ const rawQuestions = [
     {
         id: 35,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Khi gửi NFT từ ví Eternl trên Cardano, phí giao dịch và Min-ADA có ý nghĩa gì?",
         options: [
             "A. Phí giao dịch là giá NFT; Min-ADA là tiền bản quyền.",
@@ -501,6 +544,7 @@ const rawQuestions = [
     {
         id: 36,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Hai NFT có cùng tên và hình ảnh nhưng khác Policy ID. Khi kiểm tra NFT thuộc bộ sưu tập chính thức, cần làm gì?",
         options: [
             "A. Đối chiếu Policy ID và tên tài sản với thông tin chính thức của đơn vị phát hành.",
@@ -514,6 +558,7 @@ const rawQuestions = [
     {
         id: 37,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Token hóa quyền lợi liên quan đến bất động sản có thể hỗ trợ mục tiêu nào nếu có cơ chế pháp lý phù hợp?",
         options: [
             "A. Chuyển quyền sử dụng đất chỉ bằng việc công bố metadata.",
@@ -527,6 +572,7 @@ const rawQuestions = [
     {
         id: 38,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "NFT làm hộ chiếu số cho hàng hóa có thể hỗ trợ xác thực nguồn gốc trong điều kiện nào?",
         options: [
             "A. Có liên kết đáng tin cậy giữa hàng hóa vật lý, token và dữ liệu của nhà phát hành.",
@@ -540,6 +586,7 @@ const rawQuestions = [
     {
         id: 39,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Tại sao sinh viên cần phải kiểm tra kỹ địa chỉ ví của người nhận (addr1...) trước khi bấm nút xác nhận gửi NFT?",
         options: [
             "A. Vì giao dịch nhập sai địa chỉ sẽ tự động kích hoạt cơ chế khóa ví và hạn chế quyền truy cập tài sản.",
@@ -553,6 +600,7 @@ const rawQuestions = [
     {
         id: 40,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Trong một ứng dụng kết hợp AI và NFT, AI có thể đảm nhiệm chức năng nào?",
         options: [
             "A. Tạo nội dung hoặc tương tác thích ứng theo dữ liệu người dùng.",
@@ -566,6 +614,7 @@ const rawQuestions = [
     {
         id: 41,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Quan sát trạng thái đề nghị giải ngân trong hình. Quy định yêu cầu đủ 2/3 chữ ký và chứng từ phải khớp mã băm. Hệ thống cần xử lý thế nào?",
         options: [
             "A. Giải ngân vì đã đủ số chữ ký.",
@@ -579,6 +628,7 @@ const rawQuestions = [
     {
         id: 42,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Một hóa đơn có mã băm trùng với mã băm đã công bố. Vì sao vẫn cần kiểm tra nội dung hóa đơn và hàng hóa thực tế?",
         options: [
             "A. Mã băm chỉ xác nhận số tiền, không thể nhận diện phiên bản tài liệu.",
@@ -592,6 +642,7 @@ const rawQuestions = [
     {
         id: 43,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Vì sao cơ chế yêu cầu hai trong ba thẩm định viên đồng ý có thể hạn chế rủi ro lạm quyền?",
         options: [
             "A. Quyết định được thực hiện nhanh hơn vì không cần kiểm tra chứng từ.",
@@ -605,6 +656,7 @@ const rawQuestions = [
     {
         id: 44,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Quỹ sử dụng cơ chế đa chữ ký 2/3. Nếu một khóa ký bị lộ, nguy cơ trực tiếp là gì?",
         options: [
             "A. Kẻ khác có thể sửa các khoản chi đã được xác nhận.",
@@ -618,6 +670,7 @@ const rawQuestions = [
     {
         id: 45,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Vì sao việc ứng dụng blockchain không loại bỏ hoàn toàn nhu cầu kiểm tra và trách nhiệm giải trình của con người?",
         options: [
             "A. Vì hệ thống không thể lưu lại thông tin về người phê duyệt khoản chi.",
@@ -631,6 +684,7 @@ const rawQuestions = [
     {
         id: 46,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Vì sao hệ thống quản lý hồ sơ y tế hiện đại không lưu trực tiếp thông tin bệnh án thô lên mạng lưới Blockchain công khai?",
         options: [
             "A. Vì việc lưu trữ dữ liệu thô sẽ khiến hợp đồng thông minh tự động hủy toàn bộ quyền truy cập.",
@@ -644,6 +698,7 @@ const rawQuestions = [
     {
         id: 47,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Bệnh nhân thu hồi quyền xem hồ sơ của bác sĩ. Hệ thống Lab cần xử lý thế nào?",
         options: [
             "A. Đổi mã băm hồ sơ nhưng giữ nguyên quyền truy cập.",
@@ -657,6 +712,7 @@ const rawQuestions = [
     {
         id: 48,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Cơ chế phát hiện can thiệp dữ liệu bằng hàm băm SHA-256 dựa trên nguyên lý kỹ thuật nào sau đây?",
         options: [
             "A. Đối chiếu địa chỉ ví gửi của đơn vị y tế với danh sách các cơ sở được cấp phép chính thức.",
@@ -670,6 +726,7 @@ const rawQuestions = [
     {
         id: 49,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Quan sát biểu đồ nhiệt độ của lô vaccine. Nhật ký có mã băm trùng với mã đã ghi nhận. Kết luận nào phù hợp nhất?",
         options: [
             "A. Lô đạt yêu cầu vì nhiệt độ cuối kỳ nằm trong ngưỡng.",
@@ -683,6 +740,7 @@ const rawQuestions = [
     {
         id: 50,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "TX Hash và Block Height hỗ trợ kiểm toán hồ sơ y tế như thế nào?",
         options: [
             "A. Giúp giải mã bệnh án ngoài chuỗi.",
@@ -696,6 +754,7 @@ const rawQuestions = [
     {
         id: 51,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Tại sao hệ thống quản lý chuỗi lạnh lại không lưu trữ toàn bộ dữ liệu nhật ký cảm biến nhiệt độ thô trực tiếp lên mạng lưới Blockchain?",
         options: [
             "A. Vì mã băm trên Blockchain không có khả năng bảo toàn tính toàn vẹn cho các tệp dữ liệu dạng số.",
@@ -709,6 +768,7 @@ const rawQuestions = [
     {
         id: 52,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Hai cảm biến đo cùng một lô hàng nhưng cho kết quả khác nhau; cả hai nhật ký đều khớp mã băm đã công bố. Kết luận nào đúng?",
         options: [
             "A. Chọn kết quả của nhật ký có giao dịch nhiều xác nhận hơn.",
@@ -722,6 +782,7 @@ const rawQuestions = [
     {
         id: 53,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Một sự kiện nghiệp vụ đã được xác nhận ổn định trên chuỗi nhưng phát hiện nhập sai dữ liệu. Cách hiệu chỉnh phù hợp là gì?",
         options: [
             "A. Sửa nội dung giao dịch cũ trong cơ sở dữ liệu ứng dụng và coi như đã sửa trên chuỗi.",
@@ -735,6 +796,7 @@ const rawQuestions = [
     {
         id: 54,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Ý nghĩa của việc kết hợp giữa mã QR trên thùng vaccine và bằng chứng mã băm đã xác nhận trên chuỗi là gì?",
         options: [
             "A. Hỗ trợ người dùng truy xuất thông tin vaccine và thực hiện thanh toán thông qua ví điện tử cá nhân.",
@@ -748,6 +810,7 @@ const rawQuestions = [
     {
         id: 55,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Trong chuỗi hành trình vận chuyển, quy định chặn kho tiếp nhận trước khi đơn vị vận chuyển hoàn tất bàn giao nhằm mục đích gì?",
         options: [
             "A. Đảm bảo tính an toàn và ổn định trong lưu trữ lô hàng, tránh phát sinh chi phí khi chưa hoàn tất vận chuyển.",
@@ -761,6 +824,7 @@ const rawQuestions = [
     {
         id: 56,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Sự khác biệt cốt lõi giữa TX Hash và Block Height trong cấu trúc dữ liệu Blockchain là gì?",
         options: [
             "A. TX Hash là mã xác thực nội dung của khối, còn Block Height là số lượng giao dịch được lưu trữ trong khối Blockchain.",
@@ -774,6 +838,7 @@ const rawQuestions = [
     {
         id: 57,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Tại sao các hệ thống quản lý văn bằng số hiện đại thường không bắt buộc phải lưu toàn bộ tệp hình ảnh hoặc nội dung văn bằng thô trực tiếp lên chuỗi Blockchain?",
         options: [
             "A. Vì Blockchain chủ yếu hỗ trợ lưu trữ dữ liệu giao dịch dạng văn bản, không tương thích với các định dạng tệp hình ảnh và tài liệu điện tử.",
@@ -787,6 +852,7 @@ const rawQuestions = [
     {
         id: 58,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Ý nghĩa kỹ thuật của việc kết hợp giữa hàm băm (Hash) và chữ ký số trong việc cấp phát văn bằng điện tử là gì?",
         options: [
             "A. Giúp xác định thời hạn hiệu lực của văn bằng và tự động cập nhật trạng thái công nhận khi người học hoàn thành chương trình đào tạo.",
@@ -800,6 +866,7 @@ const rawQuestions = [
     {
         id: 59,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Doanh nghiệp quét QR văn bằng số. Những nội dung nào cần kiểm tra trước khi chấp nhận?",
         options: [
             "A. Chỉ tên trường và hình ảnh hiển thị trên trang QR.",
@@ -813,6 +880,7 @@ const rawQuestions = [
     {
         id: 60,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Quan sát kết quả xác minh văn bằng trong hình. Doanh nghiệp nên xử lý thế nào?",
         options: [
             "A. Chấp nhận vì chữ ký hợp lệ.",
@@ -826,6 +894,7 @@ const rawQuestions = [
     {
         id: 61,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Việc người học chủ động thực hiện tính năng Dừng chia sẻ (Stop sharing) liên kết văn bằng trước thời hạn 7 ngày đem lại ý nghĩa gì về mặt quản trị quyền riêng tư?",
         options: [
             "A. Chủ động hủy bỏ trạng thái hiệu lực của văn bằng gốc trong hệ thống quản lý dữ liệu của nhà trường.",
@@ -839,6 +908,7 @@ const rawQuestions = [
     {
         id: 62,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Sự khác biệt cốt lõi giữa tính toàn vẹn và tính chính xác của một văn bằng số có chữ ký hợp lệ là gì?",
         options: [
             "A. Tính toàn vẹn phản ánh tính hợp pháp của đơn vị cấp bằng, còn tính chính xác phản ánh khả năng xác thực danh tính người sở hữu văn bằng.",
@@ -852,6 +922,7 @@ const rawQuestions = [
     {
         id: 63,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Ứng viên gửi liên kết văn bằng còn hạn nhưng mã người nhận không khớp hồ sơ ứng viên. Doanh nghiệp nên làm gì?",
         options: [
             "A. Tạm dừng chấp nhận và xác minh lại mối liên hệ giữa văn bằng và ứng viên.",
@@ -865,6 +936,7 @@ const rawQuestions = [
     {
         id: 64,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Việc số hóa quy trình quản lý và xác minh văn bằng thay thế cho phương pháp truyền thống (như gửi công văn giấy, gọi điện xác minh) mang lại ưu điểm vượt trội nào?",
         options: [
             "A. Giảm sự phụ thuộc vào quy trình xử lý thủ công, cho phép hệ thống tự động cấp phát văn bằng mà không cần đơn vị đào tạo xác nhận.",
@@ -878,6 +950,7 @@ const rawQuestions = [
     {
         id: 65,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Hệ thống Lab quy định mỗi mã tham gia chỉ được bỏ phiếu một lần. Hai yêu cầu dùng cùng mã đến gần như đồng thời. Cần xử lý thế nào?",
         options: [
             "A. Ghi hai phiếu rồi giảm tổng phiếu đi một mà không xác định phiếu hợp lệ.",
@@ -891,6 +964,7 @@ const rawQuestions = [
     {
         id: 66,
         group: "Nhóm B",
+        level: "Thông hiểu",
         question: "Hệ thống lưu phiếu ngoài chuỗi và mã băm biên bản trên chuỗi. Giải pháp nào hỗ trợ đồng thời bí mật phiếu và kiểm tra tính toàn vẹn kết quả?",
         options: [
             "A. Công bố mã băm từng phiếu kèm danh tính cử tri mà không có cơ chế bảo vệ liên kết.",
@@ -904,6 +978,7 @@ const rawQuestions = [
     {
         id: 67,
         group: "Nhóm B",
+        level: "Vận dụng",
         question: "Một sinh viên quét được QR dùng chung của cuộc bầu cử nhưng chưa có mã tham gia hợp lệ. Hệ thống nên xử lý thế nào?",
         options: [
             "A. Cho gửi phiếu nếu thiết bị chưa từng truy cập trang.",
@@ -919,6 +994,7 @@ const rawQuestions = [
     {
         id: 68,
         group: "Nhóm C",
+        level: "Vận dụng",
         question: "Hợp đồng ký quỹ mua 525 kg cà phê đã khóa 1.000 tADA. Điều kiện giao hàng và kiểm định đều đạt. Hệ thống nên làm gì?",
         options: [
             "A. Chia tiền theo số đơn vị tham gia vận chuyển.",
@@ -932,6 +1008,7 @@ const rawQuestions = [
     {
         id: 69,
         group: "Nhóm C",
+        level: "Vận dụng",
         question: "Quan sát kết quả đo độ ẩm trong hình. Hợp đồng quy định ngưỡng tối đa 12% và ưu tiên kết quả kiểm định độc lập khi có tranh chấp. Các điều kiện khác đều đạt. Xử lý thế nào?",
         options: [
             "A. Lấy giá trị cao nhất làm kết luận dù hợp đồng quy định khác.",
@@ -945,6 +1022,7 @@ const rawQuestions = [
     {
         id: 70,
         group: "Nhóm C",
+        level: "Vận dụng",
         question: "Một lô cà phê đang ở trạng thái IN_TRANSIT, kho chưa xác nhận nhận hàng. Bên bán đề nghị giải ngân. Hệ thống nên làm gì?",
         options: [
             "A. Chờ xác nhận bàn giao và các điều kiện nghiệm thu.",
@@ -958,6 +1036,7 @@ const rawQuestions = [
     {
         id: 71,
         group: "Nhóm C",
+        level: "Vận dụng",
         question: "Trong hệ thống chuyển đổi số nhiều tổ chức, khi nào Blockchain có giá trị rõ nhất?",
         options: [
             "A. Khi một cá nhân cần lưu bản nháp riêng tư trên máy.",
@@ -971,6 +1050,7 @@ const rawQuestions = [
     {
         id: 72,
         group: "Nhóm C",
+        level: "Vận dụng",
         question: "Trong mô hình DAO, hợp đồng thông minh hỗ trợ quản trị như thế nào?",
         options: [
             "A. Thực thi các quy tắc biểu quyết và quyết định đã được mã hóa khi đủ điều kiện.",
@@ -986,6 +1066,7 @@ const rawQuestions = [
     {
         id: 73,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Bản chất cốt lõi của công nghệ Blockchain là gì?",
         options: [
             "A. Cơ sở dữ liệu phân tán lưu trữ dữ liệu theo chuỗi khối liên kết.",
@@ -999,6 +1080,7 @@ const rawQuestions = [
     {
         id: 74,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Khái niệm \"Phi tập trung\" (Decentralization) trong Blockchain có nghĩa là gì?",
         options: [
             "A. Hệ thống hoạt động không cần bất kỳ máy tính nào kết nối.",
@@ -1012,6 +1094,7 @@ const rawQuestions = [
     {
         id: 75,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Sự khác biệt lớn nhất giữa Cơ sở dữ liệu truyền thống và Blockchain là gì?",
         options: [
             "A. Blockchain chỉ cho phép ghi thêm dữ liệu, khó sửa đổi hoặc xóa bỏ.",
@@ -1025,6 +1108,7 @@ const rawQuestions = [
     {
         id: 76,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ DLT là viết tắt của cụm từ nào sau đây?",
         options: [
             "A. Decentralized Logic Task.",
@@ -1038,6 +1122,7 @@ const rawQuestions = [
     {
         id: 77,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Tính chất \"Không thể thay đổi\" (Immutability) của Blockchain dựa trên điều gì?",
         options: [
             "A. Sự giám sát trực tiếp từ các cơ quan quản lý tài chính.",
@@ -1051,6 +1136,7 @@ const rawQuestions = [
     {
         id: 78,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Nhân vật hoặc tổ chức ẩn danh sáng tạo ra Bitcoin và Blockchain 1.0 là ai?",
         options: [
             "A. Nick Szabo.",
@@ -1064,6 +1150,7 @@ const rawQuestions = [
     {
         id: 79,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Khối đầu tiên được tạo ra trong một mạng Blockchain gọi là gì?",
         options: [
             "A. Alpha Block (Khối đầu).",
@@ -1077,6 +1164,7 @@ const rawQuestions = [
     {
         id: 80,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Trong Blockchain, một \"Node\" (Nút mạng) được hiểu là gì?",
         options: [
             "A. Thiết bị máy tính tham gia lưu trữ và xác thực dữ liệu mạng.",
@@ -1090,6 +1178,7 @@ const rawQuestions = [
     {
         id: 81,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Mạng Blockchain Công khai (Public Blockchain) có đặc điểm nào sau đây?",
         options: [
             "A. Yêu cầu người dùng phải nộp phí định kỳ để duy trì tài khoản.",
@@ -1103,6 +1192,7 @@ const rawQuestions = [
     {
         id: 82,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Mạng Blockchain Riêng tư (Private Blockchain) thường được áp dụng cho đối tượng nào?",
         options: [
             "A. Các nhà đầu tư tài chính cá nhân giao dịch tự do.",
@@ -1116,6 +1206,7 @@ const rawQuestions = [
     {
         id: 83,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thành phần nào sau đây KHÔNG thuộc cấu trúc của một khối (Block) cơ bản?",
         options: [
             "A. Mã băm của khối hiện tại (Current Hash).",
@@ -1129,6 +1220,7 @@ const rawQuestions = [
     {
         id: 84,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Blockchain thế hệ 2.0 gắn liền với sự ra đời của công nghệ nào?",
         options: [
             "A. Hợp đồng thông minh (Smart Contract) và nền tảng Ethereum.",
@@ -1142,6 +1234,7 @@ const rawQuestions = [
     {
         id: 85,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Blockchain thế hệ 3.0 tập trung giải quyết vấn đề cốt lõi nào?",
         options: [
             "A. Tự động hóa quá trình kinh doanh bất động sản thực tế.",
@@ -1155,6 +1248,7 @@ const rawQuestions = [
     {
         id: 86,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Yếu tố nào giúp người dùng tin tưởng vào dữ liệu trên Blockchain?",
         options: [
             "A. Uy tín thương hiệu của các tập đoàn công nghệ lớn.",
@@ -1168,6 +1262,7 @@ const rawQuestions = [
     {
         id: 87,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Tam giác rủi ro Blockchain\" (Blockchain Trilemma) đề cập đến 3 yếu tố nào?",
         options: [
             "A. Bất tập trung, Bảo mật, Khả năng mở rộng.",
@@ -1181,6 +1276,7 @@ const rawQuestions = [
     {
         id: 88,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Trong mạng Blockchain, khi thông tin đã được ghi vào khối thì điều gì xảy ra?",
         options: [
             "A. Tự động xóa sau một khoảng thời gian nhất định để tiết kiệm.",
@@ -1194,6 +1290,7 @@ const rawQuestions = [
     {
         id: 89,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Cơ chế kiểm toán trên Blockchain có ưu điểm gì so với kiểm toán truyền thống?",
         options: [
             "A. Không cần sử dụng máy tính hay phần mềm hỗ trợ chuyên dụng.",
@@ -1207,6 +1304,7 @@ const rawQuestions = [
     {
         id: 90,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Tại sao Blockchain lại phù hợp cho việc minh bạch hóa từ thiện?",
         options: [
             "A. Giúp người từ thiện không cần chi trả tiền mặt thực tế.",
@@ -1220,6 +1318,7 @@ const rawQuestions = [
     {
         id: 91,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật toán băm (Hash Function) có tính chất cốt lõi nào sau đây?",
         options: [
             "A. Tự động thay đổi kết quả băm theo thời gian thực tế.",
@@ -1233,6 +1332,7 @@ const rawQuestions = [
     {
         id: 92,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Điều gì xảy ra khi thay đổi một dấu chấm trong dữ liệu đầu vào của hàm băm?",
         options: [
             "A. Toàn bộ dữ liệu của hệ thống bị xóa sạch vĩnh viễn.",
@@ -1246,6 +1346,7 @@ const rawQuestions = [
     {
         id: 93,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Mã băm phổ biến được sử dụng trong mạng Bitcoin là gì?",
         options: [
             "A. MD5.",
@@ -1259,6 +1360,7 @@ const rawQuestions = [
     {
         id: 94,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Vai trò của mã băm khối trước (Previous Hash) trong khối mới là gì?",
         options: [
             "A. Tạo liên kết chặt chẽ thành chuỗi và chống gian lận lịch sử.",
@@ -1272,6 +1374,7 @@ const rawQuestions = [
     {
         id: 95,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Peer-to-Peer\" (P2P) được dịch ra tiếng Việt là gì?",
         options: [
             "A. Mạng tập trung.",
@@ -1285,6 +1388,7 @@ const rawQuestions = [
     {
         id: 96,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Trong kiến trúc P2P, các máy tính tương tác với nhau theo hình thức nào?",
         options: [
             "A. Thông qua các trạm viễn thông của nhà mạng di động.",
@@ -1298,6 +1402,7 @@ const rawQuestions = [
     {
         id: 97,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Lợi ích của mạng P2P đối với sự vận hành của Blockchain là gì?",
         options: [
             "A. Giúp các giao dịch không bị tính bất kỳ khoản phí nào.",
@@ -1311,6 +1416,7 @@ const rawQuestions = [
     {
         id: 98,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Vì sao dữ liệu trên Blockchain công khai có tính chất \"Minh bạch\"?",
         options: [
             "A. Mọi thông tin cá nhân của người dùng đều được hiển thị.",
@@ -1324,6 +1430,7 @@ const rawQuestions = [
     {
         id: 99,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"State\" (Trạng thái) của một Blockchain biểu thị điều gì?",
         options: [
             "A. Toàn bộ dữ liệu số dư và thông tin hiện tại của hệ thống.",
@@ -1337,6 +1444,7 @@ const rawQuestions = [
     {
         id: 100,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Nhãn thời gian (Timestamp) trong mỗi khối Blockchain có tác dụng gì?",
         options: [
             "A. Đếm ngược thời gian cho đến khi khối bị hệ thống xóa.",
@@ -1350,6 +1458,7 @@ const rawQuestions = [
     {
         id: 101,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Khái niệm \"Permissioned Blockchain\" được dịch là gì?",
         options: [
             "A. Mạng Blockchain tự do (không cần đăng ký).",
@@ -1363,6 +1472,7 @@ const rawQuestions = [
     {
         id: 102,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Tiền mã hóa (Cryptocurrency) khác biệt cơ bản với Tiền pháp định (Fiat) ở điểm nào?",
         options: [
             "A. Không do Ngân hàng Trung ương phát hành và dựa trên mã hóa.",
@@ -1376,6 +1486,7 @@ const rawQuestions = [
     {
         id: 103,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Đồng tiền mã hóa đầu tiên và có giá trị vốn hóa lớn nhất hiện nay là gì?",
         options: [
             "A. Ethereum (ETH).",
@@ -1389,6 +1500,7 @@ const rawQuestions = [
     {
         id: 104,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Tổng số lượng Bitcoin tối đa có thể được tạo ra trên toàn hệ thống là bao nhiêu?",
         options: [
             "A. 50 triệu BTC.",
@@ -1402,6 +1514,7 @@ const rawQuestions = [
     {
         id: 105,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Đào coin\" (Mining) trong mạng Bitcoin được hiểu là gì?",
         options: [
             "A. Việc người dùng nạp tiền mặt vào ví để mua coin.",
@@ -1415,6 +1528,7 @@ const rawQuestions = [
     {
         id: 106,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Phần thưởng khối (Block Reward) dành cho các thợ đào bao gồm những gì?",
         options: [
             "A. Coin mới được tạo ra và phí giao dịch của người dùng.",
@@ -1428,6 +1542,7 @@ const rawQuestions = [
     {
         id: 107,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Mục đích cốt lõi của sự kiện Halving trong hệ thống Bitcoin là gì?",
         options: [
             "A. Tăng gấp đôi phần thưởng tiền mặt cho người sở hữu.",
@@ -1441,6 +1556,7 @@ const rawQuestions = [
     {
         id: 108,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Cơ chế đồng thuận Proof of Work (PoW) dựa trên yếu tố nào để xác thực?",
         options: [
             "A. Sự lựa chọn ngẫu nhiên từ ban quản trị hệ thống.",
@@ -1454,6 +1570,7 @@ const rawQuestions = [
     {
         id: 109,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Hạn chế bị chỉ trích nhiều nhất của cơ chế đồng thuận Proof of Work là gì?",
         options: [
             "A. Tốc độ xử lý quá nhanh dẫn đến mất kiểm soát.",
@@ -1467,6 +1584,7 @@ const rawQuestions = [
     {
         id: 110,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Cơ chế đồng thuận Proof of Stake (PoS) hoạt động dựa trên nguyên lý nào?",
         options: [
             "A. Nộp phí đăng ký tham gia cao nhất cho hệ thống.",
@@ -1480,6 +1598,7 @@ const rawQuestions = [
     {
         id: 111,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Ưu điểm lớn nhất của Proof of Stake (PoS) so với Proof of Work (PoW) là gì?",
         options: [
             "A. Cho phép thực hiện các giao dịch không cần mật khẩu.",
@@ -1493,6 +1612,7 @@ const rawQuestions = [
     {
         id: 112,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Sự kiện \"The Merge\" của Ethereum vào năm 2022 đánh dấu sự chuyển đổi nào?",
         options: [
             "A. Tăng kích thước khối dữ liệu lên gấp 100 lần.",
@@ -1506,6 +1626,7 @@ const rawQuestions = [
     {
         id: 113,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Stablecoin là loại tiền mã hóa được thiết kế nhằm mục đích gì?",
         options: [
             "A. Đạt tốc độ tăng trưởng giá trị nhanh nhất trên thị trường.",
@@ -1519,6 +1640,7 @@ const rawQuestions = [
     {
         id: 114,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Đồng Stablecoin nào sau đây phổ biến nhất trên thị trường hiện nay?",
         options: [
             "A. Ethereum (ETH).",
@@ -1532,6 +1654,7 @@ const rawQuestions = [
     {
         id: 115,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Gas Fee\" trên mạng Ethereum được hiểu là gì?",
         options: [
             "A. Chi phí mua nhiên liệu vận hành máy đào của thợ đào.",
@@ -1545,6 +1668,7 @@ const rawQuestions = [
     {
         id: 116,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "1 Bitcoin (BTC) bằng bao nhiêu Satoshi?",
         options: [
             "A. 100.000.000 Satoshi.",
@@ -1558,6 +1682,7 @@ const rawQuestions = [
     {
         id: 117,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Validator\" trong mạng Proof of Stake có vai trò gì?",
         options: [
             "A. Nhân viên hỗ trợ kỹ thuật giải đáp thắc mắc người dùng.",
@@ -1571,6 +1696,7 @@ const rawQuestions = [
     {
         id: 118,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Thuật ngữ \"Whale\" (Cá nhân/Tổ chức Cá Voi) trong Crypto dùng để chỉ ai?",
         options: [
             "A. Các nhà lập trình viết mã nguồn ban đầu cho dự án.",
@@ -1584,6 +1710,7 @@ const rawQuestions = [
     {
         id: 119,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Sự khác biệt giữa Token và Coin trong môi trường Blockchain là gì?",
         options: [
             "A. Coin có Blockchain riêng, Token chạy trên Blockchain có sẵn.",
@@ -1597,6 +1724,7 @@ const rawQuestions = [
     {
         id: 120,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Yếu tố nào quyết định giá trị của một đồng tiền mã hóa tự do?",
         options: [
             "A. Mức giá cố định do các tổ chức tài chính quy định.",
@@ -1610,6 +1738,7 @@ const rawQuestions = [
     {
         id: 121,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Cụm từ ghi nhớ khôi phục (Seed Phrase / Recovery Phrase) thường gồm bao nhiêu từ?",
         options: [
             "A. 5 từ ký tự đặc biệt do người dùng tự đặt.",
@@ -1623,6 +1752,7 @@ const rawQuestions = [
     {
         id: 122,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Tác dụng cốt lõi của Cụm từ ghi nhớ (Seed Phrase) là gì?",
         options: [
             "A. Giúp đăng nhập vào ví mà không cần sử dụng kết nối mạng.",
@@ -1636,6 +1766,7 @@ const rawQuestions = [
     {
         id: 123,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Cách sao lưu Cụm từ ghi nhớ (Seed Phrase) nào sau đây an toàn nhất?",
         options: [
             "A. Lưu vào tệp ghi chú ngay trên màn hình máy tính cá nhân.",
@@ -1649,6 +1780,7 @@ const rawQuestions = [
     {
         id: 124,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Khái niệm \"Ví nóng\" (Hot Wallet) trong Crypto dùng để chỉ loại ví nào?",
         options: [
             "A. Ví chuyên dùng để lưu trữ các đồng tiền đang tăng giá nhanh.",
@@ -1662,6 +1794,7 @@ const rawQuestions = [
     {
         id: 125,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Khái niệm \"Ví lạnh\" (Cold Wallet) có đặc điểm nổi bật nào?",
         options: [
             "A. Miễn phí hoàn toàn khi mua thiết bị ví trên thị trường.",
@@ -1675,6 +1808,7 @@ const rawQuestions = [
     {
         id: 126,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Vì sao ví cứng (Hardware Wallet) được coi là an toàn nhất?",
         options: [
             "A. Thiết bị được bảo hành chính hãng vĩnh viễn từ nhà sản xuất.",
@@ -1688,6 +1822,7 @@ const rawQuestions = [
     {
         id: 127,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Điều gì xảy ra nếu thiết bị Ví lạnh của bạn bị hỏng hoặc mất?",
         options: [
             "A. Nhờ các thợ đào chạy lại hệ thống để lấy lại tiền.",
@@ -1701,6 +1836,7 @@ const rawQuestions = [
     {
         id: 128,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Mã QR Code trong các ứng dụng ví tiền mã hóa chứa thông tin gì?",
         options: [
             "A. Mật khẩu đăng nhập vào điện thoại cá nhân của chủ ví.",
@@ -1714,6 +1850,7 @@ const rawQuestions = [
     {
         id: 129,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Rủi ro từ việc \"Quên mật khẩu đăng nhập ví phần mềm\" được xử lý ra sao?",
         options: [
             "A. Dùng Cụm từ khôi phục (Seed Phrase) để thiết lập lại.",
@@ -1727,6 +1864,7 @@ const rawQuestions = [
     {
         id: 130,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Hợp đồng thông minh (Smart Contract) được định nghĩa là gì?",
         options: [
             "A. Mã chương trình tự động thực thi điều khoản khi đủ điều kiện.",
@@ -1740,6 +1878,7 @@ const rawQuestions = [
     {
         id: 131,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Ai là người đầu tiên đề xuất khái niệm Smart Contract vào năm 1994?",
         options: [
             "A. Satoshi Nakamoto.",
@@ -1753,6 +1892,7 @@ const rawQuestions = [
     {
         id: 132,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Nick Szabo đã dùng ví dụ thực tế nào để giải thích về Smart Contract?",
         options: [
             "A. Máy bán hàng tự động (Vending Machine).",
@@ -1766,6 +1906,7 @@ const rawQuestions = [
     {
         id: 133,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Ưu điểm cốt lõi nhất của Hợp đồng thông minh là gì?",
         options: [
             "A. Tự động vận hành, minh bạch và không cần bên thứ ba can thiệp.",
@@ -1779,6 +1920,7 @@ const rawQuestions = [
     {
         id: 134,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Hạn chế lớn nhất của Hợp đồng thông minh là gì?",
         options: [
             "A. Tiêu tốn quá nhiều chi phí in ấn tài liệu trên giấy.",
@@ -1792,6 +1934,7 @@ const rawQuestions = [
     {
         id: 135,
         group: "Nhóm D",
+        level: "Nhận biết",
         question: "Hoạt động \"Smart Contract Audit\" (Kiểm toán hợp đồng thông minh) là gì?",
         options: [
             "A. Phân tích mã nguồn để phát hiện lỗ hổng trước khi triển khai.",
@@ -1805,6 +1948,7 @@ const rawQuestions = [
     {
         id: 136,
         group: "Nhóm D",
+        level: "Thông hiểu",
         question: "Nếu một Smart Contract đã triển khai bị phát hiện lỗi, cách xử lý là gì?",
         options: [
             "A. Tắt hoàn toàn mạng Blockchain để cài đặt lại từ đầu.",
@@ -1814,6 +1958,625 @@ const rawQuestions = [
         ],
         answer: "D",
         explanation: "Vì mã Smart Contract đã triển khai không thể sửa trực tiếp, khi phát hiện lỗi đội ngũ phát triển phải triển khai phiên bản hợp đồng mới để di chuyển dữ liệu hoặc áp dụng kiến trúc nâng cấp qua Proxy."
+    },
+    // ================= NHÓM E (CÂU 137 - 170: BÁM SÁT 6 BUỔI SLIDE) =================
+    {
+        id: 137,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Hai nhà nghiên cứu đầu tiên công bố khái niệm 'chuỗi khối được bảo mật bằng mật mã' để đóng dấu thời gian tài liệu vào năm 1991 là ai?",
+        options: [
+            "A. Stuart Haber và W. Scott Stornetta.",
+            "B. Vitalik Buterin và Gavin Wood.",
+            "C. Satoshi Nakamoto và Hal Finney.",
+            "D. Nick Szabo và Wei Dai."
+        ],
+        answer: "A",
+        explanation: "Năm 1991, Stuart Haber và W. Scott Stornetta công bố công trình về chuỗi khối bảo mật bằng mật mã nhằm đóng dấu thời gian (timestamp) tài liệu để không thể sửa đổi ngược thời gian — nền móng lý thuyết của Blockchain."
+    },
+    {
+        id: 138,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Sự kiện 'The DAO Hack' năm 2016 trên mạng Ethereum đã dẫn đến hệ quả lịch sử nào sau đây?",
+        options: [
+            "A. Chấm dứt hoàn toàn việc phát triển hợp đồng thông minh trên toàn cầu.",
+            "B. Tạo ra đợt Hard Fork chia tách mạng thành Ethereum (ETH) và Ethereum Classic (ETC).",
+            "C. Buộc Ethereum phải chuyển ngay sang cơ chế đồng thuận Proof of Stake trong năm 2016.",
+            "D. Hợp nhất mạng lưới Ethereum với mạng Bitcoin để tăng cường bảo mật."
+        ],
+        answer: "B",
+        explanation: "Sau vụ tin tặc khai thác lỗ hổng hợp đồng The DAO (~60 triệu USD) năm 2016, cộng đồng Ethereum đã tranh cãi và thực hiện Hard Fork để hoàn trả quỹ, dẫn đến sự chia tách thành chuỗi mới Ethereum (ETH) và chuỗi gốc Ethereum Classic (ETC)."
+    },
+    {
+        id: 139,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Trong kiến trúc đa chuỗi (Multi-chain) của nền tảng Polkadot, hai thành phần cốt lõi Relay Chain và Parachains phối hợp với nhau như thế nào?",
+        options: [
+            "A. Relay Chain chỉ dùng để lưu ảnh NFT, còn Parachains dùng để đào coin bằng PoW.",
+            "B. Relay Chain xử lý đồng thuận và cung cấp bảo mật chung, còn Parachains là các chuỗi riêng kết nối vào để chia sẻ bảo mật và trao đổi dữ liệu.",
+            "C. Parachains kiểm soát toàn bộ Relay Chain và quyết định phí giao dịch của Bitcoin.",
+            "D. Relay Chain và Parachains hoạt động hoàn toàn độc lập, không có cơ chế tương tác chéo."
+        ],
+        answer: "B",
+        explanation: "Polkadot thiết kế Relay Chain làm chuỗi trung tâm đảm nhiệm đồng thuận (NPoS) và bảo mật chung, giúp các Parachains kết nối vào vừa kế thừa tính an toàn vừa có thể giao tiếp liên chuỗi (Cross-chain)."
+    },
+    {
+        id: 140,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Nền tảng Solana đạt tốc độ xử lý giao dịch rất cao nhờ kết hợp cơ chế đồng thuận Proof of Stake (PoS) với công nghệ sắp xếp thứ tự thời gian nào?",
+        options: [
+            "A. Proof of Work (PoW).",
+            "B. Proof of Authority (PoA).",
+            "C. Proof of History (PoH).",
+            "D. Proof of Burn (PoB)."
+        ],
+        answer: "C",
+        explanation: "Solana sử dụng Proof of History (PoH) như một đồng hồ mật mã giúp các nút thống nhất thứ tự thời gian của sự kiện trước khi đạt đồng thuận PoS, từ đó giảm độ trễ và tăng mạnh thông lượng giao dịch."
+    },
+    {
+        id: 141,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Khi kiểm tra một Smart Contract trên Etherscan, sự khác biệt chính giữa tab 'Read Contract' và 'Write Contract' là gì?",
+        options: [
+            "A. Read Contract dùng để truy vấn dữ liệu công khai miễn phí không cần ví; Write Contract dùng để thực thi hàm ghi thay đổi trạng thái và bắt buộc kết nối ví Web3.",
+            "B. Read Contract chỉ dành cho nhà phát triển; Write Contract cho phép bất kỳ ai sửa trực tiếp mã nguồn hợp đồng.",
+            "C. Read Contract phải trả phí Gas bằng ETH; Write Contract được miễn phí hoàn toàn.",
+            "D. Cả hai tab đều chỉ cho phép xem lịch sử giao dịch, không thể tương tác với hợp đồng."
+        ],
+        answer: "A",
+        explanation: "Read Contract chỉ đọc dữ liệu công khai đang lưu trên Blockchain nên không tốn phí và không cần ví; ngược lại, Write Contract tạo giao dịch thay đổi trạng thái chuỗi nên bắt buộc kết nối ví Web3 (như MetaMask) và ký xác nhận."
+    },
+    {
+        id: 142,
+        group: "Nhóm E",
+        level: "Vận dụng",
+        question: "Trước khi tương tác với một dự án DeFi mới trên Ethereum, kiểm tra tính năng 'Contract Verification' (Mã nguồn đã xác minh) và 'Token Approval' trên Etherscan giúp người dùng phòng tránh rủi ro nào?",
+        options: [
+            "A. Tăng tốc độ mạng Internet khi truy cập website dự án.",
+            "B. Tránh tương tác với hợp đồng ẩn mã độc/lừa đảo và chủ động thu hồi quyền chi tiêu token để không bị rút cạn ví.",
+            "C. Tự động hoàn tiền lại nếu giá đồng token dự án bị giảm mạnh.",
+            "D. Miễn giảm 100% phí Gas khi thực hiện lệnh hoán đổi token."
+        ],
+        answer: "B",
+        explanation: "Hợp đồng chưa xác minh mã nguồn (Unverified) thường che giấu logic lừa đảo (như cấm bán hoặc rút vốn); còn công cụ Token Approval Checker giúp người dùng rà soát và thu hồi (Revoke) quyền chi tiêu token đã cấp cho DApp."
+    },
+    {
+        id: 143,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Trong mạng lưới Blockchain, sự khác biệt cơ bản giữa Full Node (Nút đầy đủ) và Light Node (Nút nhẹ) là gì?",
+        options: [
+            "A. Full Node lưu toàn bộ lịch sử chuỗi khối và tự xác minh độc lập; Light Node chỉ tải tiêu đề khối (Block Header) để tiết kiệm dung lượng và phải tin cậy Full Node.",
+            "B. Full Node chỉ chạy trên điện thoại di động; Light Node chỉ chạy trên siêu máy tính.",
+            "C. Light Node có quyền sửa dữ liệu lịch sử; Full Node chỉ có quyền đọc dữ liệu.",
+            "D. Full Node không kết nối Internet; Light Node luôn kết nối với ngân hàng trung ương."
+        ],
+        answer: "A",
+        explanation: "Full Node lưu giữ toàn bộ bản sao sổ cái từ Genesis Block và độc lập kiểm chứng mọi quy tắc; trong khi Light Node chỉ tải phần tiêu đề khối nhỏ gọn, phù hợp cho ví di động nhưng cần truy vấn dữ liệu từ Full Node."
+    },
+    {
+        id: 144,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Trong kiến trúc hệ thống tập trung (Client-Server), rủi ro 'Single Point of Failure' (Điểm yếu đơn lẻ) có nghĩa là gì?",
+        options: [
+            "A. Mỗi người dùng chỉ được phép sử dụng duy nhất một mật khẩu đăng nhập.",
+            "B. Nếu máy chủ trung tâm bị tấn công, hỏng hóc hoặc sập, toàn bộ hệ thống sẽ bị gián đoạn hoặc ngừng hoạt động.",
+            "C. Hệ thống chỉ xử lý được một giao dịch duy nhất trong mỗi giờ.",
+            "D. Dữ liệu chỉ được sao lưu tại một quốc gia ngoài lãnh thổ."
+        ],
+        answer: "B",
+        explanation: "Single Point of Failure là điểm yếu cố hữu của mô hình tập trung: mọi hoạt động phụ thuộc vào một máy chủ/thực thể duy nhất; nếu điểm này gặp sự cố hoặc bị tấn công, cả hệ thống sụp đổ."
+    },
+    {
+        id: 145,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Tại sao nói mạng Blockchain công khai có tính 'Giả danh' (Pseudonymous) chứ KHÔNG phải 'Ẩn danh tuyệt đối' (Anonymous)?",
+        options: [
+            "A. Vì mọi địa chỉ ví bắt buộc phải hiển thị họ tên thật và số căn cước công dân trên sổ cái.",
+            "B. Vì người dùng chỉ ẩn sau chuỗi địa chỉ ví ngẫu nhiên, nhưng toàn bộ lịch sử giao dịch vẫn công khai và có thể bị truy ra danh tính thật khi liên kết với dữ liệu KYC.",
+            "C. Vì nhà mạng viễn thông luôn lưu lại mật khẩu ví của người dùng.",
+            "D. Vì người dùng không thể tạo nhiều hơn một địa chỉ ví trong suốt cuộc đời."
+        ],
+        answer: "B",
+        explanation: "Trên Blockchain công khai, danh tính thật được thay bằng địa chỉ ví ngẫu nhiên (giả danh). Tuy nhiên, do mọi giao dịch đều minh bạch vĩnh viễn, một khi địa chỉ ví gắn với danh tính thật (như qua bước KYC trên sàn CEX), toàn bộ dòng tiền đều có thể bị truy vết."
+    },
+    {
+        id: 146,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Tính bất biến (Immutability) của Blockchain công khai thường tạo ra xung đột trực tiếp với nguyên tắc pháp lý nào trong quy định bảo vệ dữ liệu cá nhân (như GDPR)?",
+        options: [
+            "A. Quyền tự do kinh doanh thương mại điện tử.",
+            "B. Quyền sở hữu trí tuệ đối với mã nguồn mở.",
+            "C. Quyền được lãng quên / yêu cầu xóa bỏ dữ liệu cá nhân (Right to be forgotten).",
+            "D. Quyền sử dụng chữ ký điện tử trong giao dịch dân sự."
+        ],
+        answer: "C",
+        explanation: "Các quy định như GDPR (châu Âu) hay pháp luật bảo vệ dữ liệu cá nhân cho phép công dân yêu cầu xóa bỏ thông tin cá nhân của mình, điều này xung đột trực tiếp với bản chất không thể xóa dữ liệu đã ghi trên Blockchain công khai."
+    },
+    {
+        id: 147,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Trong phân tích dữ liệu On-chain, hành vi nào của một 'Whale Wallet' (Ví Cá voi) thường được nhận diện là dấu hiệu của giai đoạn 'Xả hàng' (Distribution)?",
+        options: [
+            "A. Liên tục rút tài sản từ sàn giao dịch tập trung (CEX) về ví lạnh cá nhân.",
+            "B. Chuyển lượng lớn token lên địa chỉ nạp (Deposit Address) của sàn CEX hoặc liên tục hoán đổi sang Stablecoin trên sàn DEX.",
+            "C. Khóa tài sản vào các giao thức Liquid Staking dài hạn.",
+            "D. Mua gom nhiều giao dịch nhỏ lẻ liên tiếp từ sàn DEX về ví."
+        ],
+        answer: "B",
+        explanation: "Khi Cá voi chuyển lượng lớn token lên sàn CEX (để chuẩn bị bán thanh khoản) hoặc swap trực tiếp sang Stablecoin (USDT/USDC) với tần suất Outflow tăng đột biến, đó là dấu hiệu phân phối/xả hàng (Distribution)."
+    },
+    {
+        id: 148,
+        group: "Nhóm E",
+        level: "Vận dụng",
+        question: "Khi phân tích một ví Cá voi trên Etherscan, tab 'Internal Txns' (Giao dịch nội bộ) giúp nhà phân tích theo dõi thông tin quan trọng nào?",
+        options: [
+            "A. Các giao dịch chuyển tài sản phát sinh từ bên trong quá trình thực thi Smart Contract (như rút quỹ Vault, Unstake, tương tác DeFi).",
+            "B. Danh sách mật khẩu đăng nhập nội bộ của sàn giao dịch tập trung.",
+            "C. Các tin nhắn riêng tư trao đổi giữa chủ ví và đội ngũ phát triển.",
+            "D. Các giao dịch bị thất bại do thiết bị mất kết nối mạng Wi-Fi."
+        ],
+        answer: "A",
+        explanation: "Internal Transactions là các chuyển dịch giá trị được kích hoạt gián tiếp bởi mã lệnh bên trong Smart Contract, rất hữu ích để theo dõi dòng tiền DeFi (như rút tài sản từ Vault, vay/trả trên Lending Protocol)."
+    },
+    {
+        id: 149,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Thông điệp lịch sử được Satoshi Nakamoto nhúng vào giao dịch Coinbase của Genesis Block (Bitcoin) ngày 03/01/2009 có ý nghĩa gì?",
+        options: [
+            "A. Quảng cáo cho một sàn giao dịch tiền điện tử mới ra mắt tại Mỹ.",
+            "B. Ghi nhận tiêu đề báo The Times nhằm chứng minh thời điểm tạo khối và thể hiện phản ứng trước khủng hoảng hệ thống ngân hàng tập trung.",
+            "C. Công bố danh tính thật và địa chỉ nơi cư trú của Satoshi Nakamoto.",
+            "D. Hướng dẫn các lập trình viên cách tạo hợp đồng thông minh trên Ethereum."
+        ],
+        answer: "B",
+        explanation: "Câu tiêu đề 'The Times 03/Jan/2009 Chancellor on brink of second bailout for banks' vừa là bằng chứng mật mã chứng minh khối không thể được đào trước ngày 3/1/2009, vừa là tuyên ngôn cho sự ra đời của hệ thống tiền tệ phi tập trung."
+    },
+    {
+        id: 150,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Trong cấu trúc một khối (Block) chuẩn của Bitcoin, mã băm định danh của khối (Block Hash) được tính toán bằng cách băm thành phần nào?",
+        options: [
+            "A. Chỉ băm duy nhất tên của thợ đào tạo ra khối đó.",
+            "B. Băm các trường thông tin trong Block Header (Previous Block Hash, Merkle Root, Timestamp, Difficulty/Bits, Nonce, Version).",
+            "C. Băm chính mã Current Hash cộng với mật khẩu ví người dùng.",
+            "D. Chỉ băm số thứ tự của giao dịch cuối cùng trong khối."
+        ],
+        answer: "B",
+        explanation: "Block Hash là kết quả băm (SHA-256 kép trong Bitcoin) của toàn bộ Block Header — bao gồm Version, Previous Block Hash, Merkle Root (đại diện mọi giao dịch trong Body), Timestamp, Bits (độ khó) và Nonce."
+    },
+    {
+        id: 151,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Trong các thuật toán băm sau đây, hai thuật toán nào đã bị phát hiện lỗ hổng va chạm (collision) thực tế và KHÔNG còn được dùng cho mục đích bảo mật Blockchain?",
+        options: [
+            "A. SHA-256 và Keccak-256.",
+            "B. MD5 và SHA-1.",
+            "C. SHA-3 và RIPEMD-160.",
+            "D. BLAKE2b và SHA-256."
+        ],
+        answer: "B",
+        explanation: "MD5 (tìm thấy va chạm từ năm 2004) và SHA-1 (va chạm thực tế năm 2017) đã không còn an toàn cho mục đích mật mã học; các Blockchain hiện đại dùng SHA-256 (Bitcoin), Keccak-256 (Ethereum) hoặc BLAKE2b (Cardano)."
+    },
+    {
+        id: 152,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Cơ chế tự động điều chỉnh độ khó (Difficulty Adjustment) trên mạng Bitcoin hoạt động theo chu kỳ và mục tiêu nào?",
+        options: [
+            "A. Điều chỉnh mỗi 100 khối để đẩy tốc độ tạo khối nhanh nhất có thể xuống 1 giây.",
+            "B. Điều chỉnh mỗi 2.016 khối (~2 tuần) nhằm duy trì thời gian trung bình tạo mỗi khối ổn định quanh mức ~10 phút.",
+            "C. Do ban quản trị Bitcoin họp bỏ phiếu thay đổi vào ngày đầu mỗi năm.",
+            "D. Chỉ tăng độ khó khi giá Bitcoin giảm xuống dưới 10.000 USD."
+        ],
+        answer: "B",
+        explanation: "Mỗi 2.016 khối (~2 tuần), giao thức Bitcoin tự động so sánh thời gian đào thực tế với mục tiêu 2 tuần để tăng hoặc giảm độ khó, giữ nhịp tạo khối ổn định khoảng ~10 phút/khối bất kể tổng Hashrate thay đổi."
+    },
+    {
+        id: 153,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Tại sao chi phí lưu trữ dữ liệu trực tiếp trên Blockchain (On-chain) lại đắt đỏ hơn rất nhiều so với máy chủ đám mây thông thường?",
+        options: [
+            "A. Vì Blockchain chỉ sử dụng ổ cứng làm bằng vàng nguyên chất.",
+            "B. Vì mỗi byte dữ liệu đưa lên chuỗi đều bị nhân bản và lưu trữ vĩnh viễn trên hàng nghìn nút mạng (Full Nodes) toàn cầu.",
+            "C. Vì các nhà mạng Internet thu thuế đặc biệt gấp 1000 lần cho dữ liệu Blockchain.",
+            "D. Vì Blockchain bắt buộc phải in dữ liệu ra giấy để lưu trữ song song."
+        ],
+        answer: "B",
+        explanation: "Do nguyên tắc nhân bản toàn phần của sổ cái phân tán, 1 byte lưu On-chain sẽ phải nhân lên N bản sao vĩnh viễn trên mọi Full Node, khiến phí lưu trữ (tính theo byte) cực kỳ tốn kém với dữ liệu lớn."
+    },
+    {
+        id: 154,
+        group: "Nhóm E",
+        level: "Vận dụng",
+        question: "Khi thiết kế hệ thống quản lý văn bằng đại học trên Blockchain, việc lưu file PDF/JPG gốc ngoài chuỗi (IPFS/máy chủ trường) và chỉ đưa mã băm SHA-256 (32 byte) lên chuỗi giúp giải quyết đồng thời những vấn đề gì?",
+        options: [
+            "A. Tiết kiệm gần như tuyệt đối chi phí lưu trữ, bảo vệ quyền riêng tư ảnh/chữ ký cá nhân, đồng thời vẫn xác minh được 100% tính nguyên vẹn của file gốc.",
+            "B. Giúp sinh viên có thể tự ý sửa điểm GPA trong file PDF mà không bị phát hiện.",
+            "C. Cho phép xóa vĩnh viễn lịch sử cấp bằng trên Blockchain khi trường muốn.",
+            "D. Tự động chuyển đổi file PDF sang tiền mã hóa để giao dịch trên sàn."
+        ],
+        answer: "A",
+        explanation: "Kiến trúc Hybrid (Off-chain file + On-chain hash) vừa giảm ~99,99% dung lượng lưu trữ trên chuỗi, vừa tránh phơi bày ảnh chân dung/thông tin nhạy cảm công khai, trong khi bất kỳ sửa đổi nào trên file PDF đều làm sai lệch mã SHA-256."
+    },
+    {
+        id: 155,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Số dư trong ví điện tử MoMo hoặc tài khoản Internet Banking của ngân hàng thuộc nhóm khái niệm nào sau đây?",
+        options: [
+            "A. Tiền mã hóa (Cryptocurrency).",
+            "B. Tiền ảo trong game (Virtual Currency).",
+            "C. Tiền điện tử (E-money) đại diện cho tiền pháp định.",
+            "D. Stablecoin thuật toán phi tập trung."
+        ],
+        answer: "C",
+        explanation: "Ví MoMo hay số dư Internet Banking là Tiền điện tử (E-money) — phiên bản số hóa của tiền pháp định (VND) do ngân hàng/tổ chức trung gian thanh toán phát hành và quản lý theo tỷ lệ 1:1 với tiền mặt."
+    },
+    {
+        id: 156,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Sự khác biệt cốt lõi giữa 'Tiền ảo' (như xu trong game, điểm thưởng Shopee) và 'Tiền mã hóa' (như Bitcoin, Ethereum) là gì?",
+        options: [
+            "A. Tiền ảo chỉ do nhà phát hành quản lý và có giá trị trong hệ sinh thái đóng; Tiền mã hóa vận hành trên Blockchain phi tập trung và có thể trao đổi tự do ngang hàng.",
+            "B. Tiền ảo được Ngân hàng Trung ương bảo lãnh 100%; Tiền mã hóa thì không.",
+            "C. Tiền ảo có thể dùng để trả phí Gas trên mạng Ethereum.",
+            "D. Không có bất kỳ sự khác biệt nào giữa hai khái niệm này."
+        ],
+        answer: "A",
+        explanation: "Tiền ảo (Virtual Currency) là đơn vị quy ước trong môi trường đóng do một doanh nghiệp phát hành và kiểm soát hoàn toàn; còn Tiền mã hóa (Cryptocurrency) hoạt động phi tập trung trên Blockchain và bảo mật bằng mật mã học."
+    },
+    {
+        id: 157,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Trong phân loại Stablecoin, đồng DAI là đại diện tiêu biểu của loại Stablecoin nào?",
+        options: [
+            "A. Stablecoin bảo chứng hoàn toàn bằng vàng vật chất.",
+            "B. Stablecoin bảo chứng bằng tiền mã hóa khác (Crypto-backed) thế chấp vượt mức qua Smart Contract.",
+            "C. Tiền kỹ thuật số của Ngân hàng Trung ương (CBDC).",
+            "D. Stablecoin phát hành độc quyền bởi ngân hàng thương mại."
+        ],
+        answer: "B",
+        explanation: "Khác với USDT/USDC bảo chứng bằng tiền pháp định (USD) gửi tại ngân hàng, DAI là Stablecoin phi tập trung được bảo chứng bằng các tài sản mã hóa (như ETH, tài sản thế chấp) khóa trong hợp đồng thông minh."
+    },
+    {
+        id: 158,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "CBDC (Central Bank Digital Currency — ví dụ đồng e-CNY của Trung Quốc) khác với Bitcoin ở đặc điểm cơ bản nào?",
+        options: [
+            "A. CBDC hoạt động hoàn toàn phi tập trung và không ai kiểm soát được.",
+            "B. CBDC có nguồn cung giới hạn đúng 21 triệu đơn vị như Bitcoin.",
+            "C. CBDC có tính tập trung, do Ngân hàng Trung ương phát hành, kiểm soát và mang tư cách tiền pháp định.",
+            "D. CBDC chỉ được phép sử dụng để mua bán vật phẩm trong trò chơi điện tử."
+        ],
+        answer: "C",
+        explanation: "CBDC là phiên bản kỹ thuật số của tiền pháp định quốc gia, do Ngân hàng Trung ương phát hành và quản lý tập trung; hoàn toàn khác với bản chất phi tập trung, không phụ thuộc chính phủ của Bitcoin."
+    },
+    {
+        id: 159,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Trong hệ sinh thái Web3, hai token tiêu biểu LINK (Chainlink) và UNI (Uniswap) lần lượt thuộc nhóm chức năng nào?",
+        options: [
+            "A. LINK là Oracle Token (kết nối dữ liệu thế giới thực vào Blockchain); UNI là Governance Token (quyền bỏ phiếu quản trị giao thức).",
+            "B. Cả hai đều là đồng Coin có mạng Blockchain Layer 1 độc lập.",
+            "C. LINK là Stablecoin neo theo USD; UNI là tiền kỹ thuật số quốc gia (CBDC).",
+            "D. Cả hai đều là NFT không thể thay thế đại diện cho tác phẩm nghệ thuật."
+        ],
+        answer: "A",
+        explanation: "Chainlink (LINK) là Oracle Token cung cấp dữ liệu thực (giá cả, thời tiết...) cho Smart Contract; còn Uniswap (UNI) là Governance Token trao quyền biểu quyết quản trị sàn giao dịch phi tập trung Uniswap."
+    },
+    {
+        id: 160,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Khi bạn chuyển 100 USDT (chuẩn ERC-20) trên mạng lưới Ethereum sang ví người khác, bạn bắt buộc phải dùng đồng tiền nào để trả phí giao dịch (Gas Fee)?",
+        options: [
+            "A. Trừ trực tiếp bằng USDT.",
+            "B. Trả bằng đồng ETH (Coin gốc của mạng Ethereum).",
+            "C. Trả bằng đồng BTC (Bitcoin).",
+            "D. Miễn phí hoàn toàn vì USDT là Stablecoin."
+        ],
+        answer: "B",
+        explanation: "Token (như USDT ERC-20) chạy nhờ trên hạ tầng của Blockchain nền tảng, do đó mọi giao dịch chuyển Token bắt buộc phải trả phí mạng lưới bằng đồng Coin gốc của Blockchain đó (ở đây là ETH)."
+    },
+    {
+        id: 161,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Bản chất thực sự của một ví Cardano (như Eternl, Lace, Daedalus) là gì?",
+        options: [
+            "A. Nơi cất giữ trực tiếp các đồng ADA bên trong bộ nhớ ổ cứng máy tính.",
+            "B. Ứng dụng lưu trữ các khóa mật mã (Private Key) để người dùng ký giao dịch và quản lý tài sản vốn luôn nằm trên Blockchain.",
+            "C. Tài khoản ngân hàng trực tuyến có nhân viên hỗ trợ lấy lại mật khẩu khi quên.",
+            "D. Thiết bị phần cứng dùng để đào thêm đồng ADA mới."
+        ],
+        answer: "B",
+        explanation: "Tài sản (ADA, Token, NFT) luôn tồn tại trên sổ cái Blockchain Cardano, không nằm trong máy tính hay điện thoại. Ví chỉ lưu giữ chìa khóa (Private Key) để chứng minh quyền sở hữu và ký giao dịch."
+    },
+    {
+        id: 162,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Tại sao đối với sinh viên thực hành môn Blockchain trên máy tính phòng Lab, Light Wallet (như Eternl, Lace) lại phù hợp hơn Full-node Wallet (như Daedalus)?",
+        options: [
+            "A. Vì Light Wallet tự động tặng tiền thật cho sinh viên.",
+            "B. Vì Full-node Wallet (Daedalus) phải tải và đồng bộ toàn bộ dữ liệu Blockchain rất nặng và tốn RAM/ổ cứng, còn Light Wallet kết nối nhanh và dùng được ngay trên trình duyệt.",
+            "C. Vì Daedalus không hỗ trợ gửi hoặc nhận đồng ADA.",
+            "D. Vì Light Wallet không cần sử dụng cụm từ khôi phục Seed Phrase."
+        ],
+        answer: "B",
+        explanation: "Daedalus là ví Full-node đòi hỏi dung lượng ổ cứng lớn, RAM cao và nhiều giờ đồng bộ toàn chuỗi; trong khi Eternl hoặc Lace là Light Wallet chạy nhẹ ngay trên trình duyệt, khởi tạo và thực hành tức thì."
+    },
+    {
+        id: 163,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Khi thực hiện ủy quyền Staking (Delegation) đồng ADA vào một Stake Pool trên mạng Cardano, đặc điểm nào sau đây là ĐÚNG?",
+        options: [
+            "A. Toàn bộ số ADA ủy quyền bị khóa cứng trong 1 năm, không thể chuyển đi.",
+            "B. Người dùng phải chuyển quyền sở hữu ADA sang ví của chủ Stake Pool.",
+            "C. ADA không bị khóa (vẫn nằm trong ví và có thể chi tiêu bất cứ lúc nào), phần thưởng được chia tự động theo mỗi chu kỳ Epoch (5 ngày).",
+            "D. Mức thưởng Staking luôn cố định chính xác 20%/năm không thay đổi."
+        ],
+        answer: "C",
+        explanation: "Staking trên Cardano là cơ chế lỏng (Liquid Staking tự nhiên ở tầng giao thức): ADA luôn nằm trong ví người dùng, không bị khóa, chỉ mất phí giao dịch và khoản đặt cọc địa chỉ stake (stake address deposit); phần thưởng trả theo mỗi Epoch 5 ngày và thay đổi theo hiệu suất Pool."
+    },
+    {
+        id: 164,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Khi thực hành tạo ví trên mạng thử nghiệm Cardano Testnet (Preview/Preprod), địa chỉ nhận tiền (Payment Address) và địa chỉ Staking (Stake Address) thường có tiền tố nào để phân biệt với Mainnet?",
+        options: [
+            "A. Payment Address bắt đầu bằng 'addr_test1...' và Stake Address bắt đầu bằng 'stake_test1...'.",
+            "B. Cả hai đều bắt đầu bằng '0x...' giống hệt địa chỉ Ethereum.",
+            "C. Payment Address bắt đầu bằng 'bc1...' và Stake Address bắt đầu bằng 'eth1...'.",
+            "D. Địa chỉ Testnet chỉ gồm 6 chữ số ngẫu nhiên do sinh viên tự chọn."
+        ],
+        answer: "A",
+        explanation: "Trên Cardano, địa chỉ Mainnet bắt đầu bằng 'addr1...' / 'stake1...', còn trên các mạng Testnet (Preview/Preprod) có tiền tố rõ ràng là 'addr_test1...' và 'stake_test1...' giúp tránh nhầm lẫn gửi tài sản thật sang mạng thử nghiệm."
+    },
+    {
+        id: 165,
+        group: "Nhóm E",
+        level: "Vận dụng",
+        question: "Nếu bạn phát hiện cụm 24 từ khôi phục (Seed Phrase) của ví Eternl đã bị người khác chụp trộm, biện pháp xử lý khẩn cấp ĐÚNG NHẤT là gì?",
+        options: [
+            "A. Chỉ cần đổi lại Mật khẩu chi tiêu (Spending Password) trên trình duyệt là ví an toàn trở lại.",
+            "B. Gửi email yêu cầu đội ngũ phát triển Eternl khóa địa chỉ ví cũ lại.",
+            "C. Lập tức tạo một ví hoàn toàn mới (với bộ Seed Phrase mới), chuyển toàn bộ tài sản sang ví mới và ngừng sử dụng vĩnh viễn ví cũ.",
+            "D. Xóa tiện ích Eternl khỏi trình duyệt rồi cài lại với cùng 24 từ cũ."
+        ],
+        answer: "C",
+        explanation: "Đổi mật khẩu chi tiêu chỉ có tác dụng cục bộ trên máy bạn; kẻ gian có Seed Phrase vẫn khôi phục được ví ở máy khác bất cứ lúc nào. Cách duy nhất là tạo ví mới với Seed Phrase mới, chuyển hết tài sản sang đó ngay và bỏ hẳn ví cũ."
+    },
+    {
+        id: 166,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Thứ tự 4 bước chuẩn trong vòng đời thực hiện một giao dịch trên mạng lưới Blockchain Cardano là gì?",
+        options: [
+            "A. Xác nhận → Lan tỏa → Ký tên → Khởi tạo.",
+            "B. Khởi tạo → Ký tên bằng Private Key → Lan tỏa vào hàng đợi (Mempool) → Stake Pool xác nhận và ghi vào khối.",
+            "C. Ký tên → Ngân hàng duyệt → Khởi tạo → Xóa lịch sử.",
+            "D. Lan tỏa → Khởi tạo → Đổi mật khẩu → Xác nhận."
+        ],
+        answer: "B",
+        explanation: "Một giao dịch Cardano đi qua 4 bước tuần tự: (1) Khởi tạo thông tin địa chỉ nhận và số lượng, (2) Ví ký số bằng Private Key, (3) Lan tỏa lên mạng vào hàng đợi Mempool, (4) Stake Pool đóng gói vào khối mới và xác nhận vĩnh viễn."
+    },
+    {
+        id: 167,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Cơ chế tính phí giao dịch cơ bản trên Cardano (Fee = a + b × size) có đặc điểm nào sau đây?",
+        options: [
+            "A. Phí phụ thuộc trực tiếp vào kích thước dữ liệu (bytes) của giao dịch, không phụ thuộc vào số lượng ADA gửi nhiều hay ít.",
+            "B. Gửi 10.000 ADA sẽ tốn phí cao gấp 1.000 lần so với gửi 10 ADA.",
+            "C. Người dùng có thể tự chọn mức phí bằng 0 ADA để giao dịch được ưu tiên nhanh nhất.",
+            "D. Phí giao dịch trên Cardano được thanh toán bằng đồng ETH."
+        ],
+        answer: "A",
+        explanation: "Phí giao dịch Cardano tính theo công thức tuyến tính dựa trên kích thước giao dịch (bytes) nhằm chống spam và duy trì mạng lưới; vì vậy chuyển 10 ADA hay 10.000 ADA có cùng kích thước dữ liệu sẽ chịu mức phí tương đương nhau."
+    },
+    {
+        id: 168,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Trong mô hình UTXO (Unspent Transaction Output) mà Bitcoin và Cardano sử dụng, nếu ví của bạn đang có 1 UTXO trị giá 50 ADA và bạn gửi 10 ADA cho bạn B (phí 0,2 ADA), điều gì xảy ra với các Output?",
+        options: [
+            "A. Hệ thống chỉ trừ trực tiếp 10,2 ADA trong tài khoản giống sổ ngân hàng truyền thống.",
+            "B. UTXO 50 ADA cũ bị tiêu thụ hết làm Input; giao dịch tạo ra 2 Output mới: 10 ADA cho ví B và 39,8 ADA 'tiền thừa' quay lại ví của bạn.",
+            "C. Bạn bị mất toàn bộ 39,8 ADA tiền thừa cho Stake Pool.",
+            "D. Giao dịch bị từ chối vì bắt buộc phải có sẵn tờ UTXO đúng 10 ADA."
+        ],
+        answer: "B",
+        explanation: "UTXO hoạt động như tiền mặt: khi đưa 'tờ' 50 ADA vào làm Input để trả 10 ADA (và 0,2 ADA phí), toàn bộ UTXO 50 ADA được tiêu thụ và sinh ra Output 10 ADA cho người nhận cùng Output 39,8 ADA tiền thừa (Change) trả lại ví người gửi."
+    },
+    {
+        id: 169,
+        group: "Nhóm E",
+        level: "Nhận biết",
+        question: "Trong bài thực hành Lab Cardano, công cụ 'Faucet' trên mạng Preview Testnet có vai trò gì?",
+        options: [
+            "A. Sàn giao dịch cho phép nạp tiền VND mua ADA thật.",
+            "B. Cấp miễn phí đồng tADA thử nghiệm (không có giá trị quy đổi tiền thật) để sinh viên thực hành giao dịch an toàn.",
+            "C. Công cụ khôi phục Seed Phrase khi sinh viên lỡ làm mất.",
+            "D. Phần mềm tự động tạo ảnh NFT từ trí tuệ nhân tạo."
+        ],
+        answer: "B",
+        explanation: "Faucet là 'vòi cấp tiền thử nghiệm' cung cấp miễn phí tADA trên mạng Testnet (Preview/Preprod), giúp sinh viên thực hành gửi/nhận, tạo NFT và thử nghiệm Smart Contract mà không lo rủi ro mất tiền thật."
+    },
+    {
+        id: 170,
+        group: "Nhóm E",
+        level: "Thông hiểu",
+        question: "Khi tra soát một giao dịch trên Preview CardanoScan (preview.cardanoscan.io), hai thông số 'Slot' và 'Confirmations' lần lượt biểu thị điều gì?",
+        options: [
+            "A. Slot là số lượng ví đang trực tuyến; Confirmations là số lượng người đã xem giao dịch.",
+            "B. Slot là khe thời gian nhỏ nhất (1 giây) trong một Epoch mà khối được tạo; Confirmations là số khối mới đã nối tiếp đè lên khối chứa giao dịch (càng cao càng an toàn).",
+            "C. Slot là phí giao dịch tính bằng USD; Confirmations là thời hạn hiệu lực của ví.",
+            "D. Slot là dung lượng ổ cứng máy tính; Confirmations là số lần nhập mật khẩu chi tiêu."
+        ],
+        answer: "B",
+        explanation: "Trên Cardano, mỗi Epoch kéo dài 5 ngày gồm 432.000 Slot (mỗi Slot dài 1 giây). Còn Confirmations cho biết số khối mới đã được xây nối tiếp sau khối chứa giao dịch; số xác nhận càng lớn thì giao dịch càng bất biến."
+    },
+
+    // ================= NHÓM F (CÂU 171 - 180: 10 CÂU THỰC TẾ, HIỂU LẦM & LỰA CHỌN MÔ HÌNH/BẢO MẬT) =================
+    {
+        id: 171,
+        group: "Nhóm F",
+        level: "Thông hiểu",
+        question: "Nhiều sinh viên thường nhầm lẫn rằng 'Blockchain chính là Bitcoin' và nếu một quốc gia cấm thanh toán bằng Bitcoin thì công nghệ Blockchain cũng bị cấm. Nhận định nào sau đây là CHÍNH XÁC nhất?",
+        options: [
+            "A. Đúng, vì Bitcoin là ứng dụng duy nhất có thể chạy trên Blockchain.",
+            "B. Sai, vì Blockchain là công nghệ nền tảng (như Internet), còn Bitcoin chỉ là một ứng dụng tài chính đầu tiên chạy trên nền tảng đó; Blockchain vẫn được khuyến khích ứng dụng trong y tế, giáo dục, chuỗi cung ứng.",
+            "C. Đúng, vì không có Bitcoin thì không thể tạo ra bất kỳ mạng Blockchain riêng tư nào.",
+            "D. Sai, vì Bitcoin là công nghệ nền tảng còn Blockchain chỉ là một đồng tiền nhỏ bên trong Bitcoin."
+        ],
+        answer: "B",
+        explanation: "Ví von dễ hiểu nhất: Blockchain giống như hạ tầng Internet, còn Bitcoin chỉ giống như Email — ứng dụng nổi tiếng đầu tiên. Việc hạn chế dùng Bitcoin làm phương tiện thanh toán không hề cấm ứng dụng công nghệ Blockchain trong truy xuất nguồn gốc, văn bằng số hay chuyển đổi số."
+    },
+    {
+        id: 172,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một bạn sinh viên nghe tin 'giao dịch tiền mã hóa trên Blockchain ẩn danh 100% nên cơ quan chức năng không thể truy vết'. Đánh giá nào sau đây là ĐÚNG về thực tế này?",
+        options: [
+            "A. Chính xác hoàn toàn, mọi giao dịch Bitcoin đều biến mất khỏi hệ thống sau 24 giờ.",
+            "B. Không chính xác, vì Blockchain công khai lưu vết vĩnh viễn mọi dòng tiền; khi địa chỉ ví liên kết với sàn có KYC hoặc bị phân tích cụm ví (Cluster), danh tính chủ sở hữu vẫn có thể bị truy ra.",
+            "C. Chính xác, miễn là người dùng chuyển tiền vào ban đêm.",
+            "D. Không chính xác, vì mọi giao dịch Bitcoin đều tự động in họ tên thật của người gửi lên Etherscan."
+        ],
+        answer: "B",
+        explanation: "Đây là hiểu lầm rất phổ biến. Các mạng công khai như Bitcoin, Ethereum chỉ có tính giả danh (Pseudonymous), không phải ẩn danh tuyệt đối. Công cụ phân tích On-chain (như Bubblemaps, Chainalysis) kết hợp dữ liệu KYC tại sàn giao dịch có thể truy vết dòng tiền cực kỳ chính xác."
+    },
+    {
+        id: 173,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một doanh nghiệp quảng cáo: 'Sản phẩm nông sản của chúng tôi đã đưa lên Blockchain nên 100% chắc chắn là hàng sạch, không thể bị làm giả'. Là người hiểu bản chất Blockchain, bạn đánh giá phát biểu này thế nào?",
+        options: [
+            "A. Hoàn toàn đúng vì Blockchain có khả năng tự kiểm định chất lượng hóa học của nông sản.",
+            "B. Chưa chính xác, vì Blockchain chỉ bảo đảm dữ liệu không bị sửa đổi SAU KHI đã ghi lên chuỗi; nếu người nhập liệu khai gian ngay từ đầu (Garbage In, Garbage Out) hoặc tráo đổi tem QR trên hàng thật, Blockchain không tự ngăn được.",
+            "C. Hoàn toàn đúng vì mỗi quả nông sản đều được lưu trực tiếp bên trong Block Header.",
+            "D. Chưa chính xác vì Blockchain không hỗ trợ lưu thông tin nguồn gốc hàng hóa."
+        ],
+        answer: "B",
+        explanation: "Blockchain giải quyết bài toán toàn vẹn dữ liệu (Data Integrity) sau khi ghi nhận, chứ không tự động bảo đảm tính trung thực của dữ liệu đầu vào (Oracle Problem / Garbage In, Garbage Out). Cần kết hợp kiểm định độc lập và tem/chip chống tráo đổi vật lý."
+    },
+    {
+        id: 174,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một cửa hàng bán lẻ nội bộ chỉ có 1 chủ sở hữu duy nhất, cần lưu danh sách tồn kho, thường xuyên chỉnh sửa giá bán và xóa các sản phẩm ngừng kinh doanh với tốc độ cao. Giải pháp nào PHÙ HỢP nhất?",
+        options: [
+            "A. Bắt buộc xây dựng trên Public Blockchain (Ethereum) để bắt kịp xu hướng công nghệ.",
+            "B. Sử dụng Cơ sở dữ liệu truyền thống (SQL/NoSQL), vì chỉ có 1 bên quản lý, cần sửa/xóa nhanh và không có nhu cầu đồng thuận đa bên.",
+            "C. Lưu toàn bộ ảnh sản phẩm và bảng giá trực tiếp lên mạng Bitcoin.",
+            "D. Thành lập tổ chức DAO và phát hành coin riêng cho cửa hàng."
+        ],
+        answer: "B",
+        explanation: "Không phải bài toán nào cũng nên dùng Blockchain! Khi chỉ có 1 tổ chức duy nhất kiểm soát, dữ liệu cần sửa/xóa thường xuyên và đòi hỏi tốc độ cao, chi phí thấp thì cơ sở dữ liệu truyền thống vượt trội hơn hẳn Blockchain."
+    },
+    {
+        id: 175,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Trường hợp nào sau đây nên ưu tiên lựa chọn mô hình PUBLIC BLOCKCHAIN (Blockchain công khai như Ethereum, Cardano, Solana)?",
+        options: [
+            "A. Lưu trữ bảng lương và hồ sơ nhân sự mật bên trong một công ty duy nhất.",
+            "B. Xây dựng ứng dụng tài chính phi tập trung (DeFi), phát hành tài sản số mở hoặc hệ thống xác thực công khai mà bất kỳ ai trên toàn cầu cũng có thể tự kiểm chứng không cần cấp phép.",
+            "C. Lưu trữ video camera an ninh dung lượng hàng chục Terabyte của một tòa nhà.",
+            "D. Quản lý dữ liệu bí mật quân sự chỉ cho phép 3 sĩ quan truy cập."
+        ],
+        answer: "B",
+        explanation: "Public Blockchain (Permissionless) phát huy tối đa giá trị khi hệ thống cần tính minh bạch toàn cầu, chống kiểm duyệt, không phụ thuộc tổ chức trung gian và mở rộng cho mọi người dùng tự tham gia xác minh."
+    },
+    {
+        id: 176,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một tập đoàn lớn muốn dùng Blockchain để lưu vết kiểm toán quy trình nội bộ và quản lý hồ sơ nhạy cảm, đòi hỏi tốc độ >10.000 TPS, phí giao dịch gần như bằng 0 và tuân thủ nghiêm ngặt quyền riêng tư dữ liệu. Mô hình nào phù hợp nhất?",
+        options: [
+            "A. Public Blockchain dùng cơ chế Proof of Work.",
+            "B. Private Blockchain (Blockchain riêng tư cấp quyền, như Hyperledger Fabric nội bộ).",
+            "C. Mạng thử nghiệm Testnet công khai.",
+            "D. Sàn giao dịch phi tập trung (DEX)."
+        ],
+        answer: "B",
+        explanation: "Private Blockchain (Permissioned) do một tổ chức kiểm soát, dùng các thuật toán đồng thuận nhẹ (Raft, PBFT) không tốn năng lượng đào, cho thông lượng rất cao (>10.000 TPS), phí ~0 và bảo mật tuyệt đối dữ liệu nội bộ."
+    },
+    {
+        id: 177,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một liên minh gồm 15 ngân hàng và doanh nghiệp logistics độc lập muốn xây dựng mạng lưới thanh toán bù trừ và theo dõi chứng từ thương mại quốc tế, vừa không muốn phụ thuộc vào 1 bên đơn lẻ, vừa cần các kênh giao dịch riêng tư (Private Channels) giữa từng cặp đối tác. Mô hình nào tối ưu nhất?",
+        options: [
+            "A. Consortium Blockchain (Blockchain liên minh, như R3 Corda hoặc Hyperledger Fabric đa tổ chức).",
+            "B. Public Blockchain công khai toàn bộ nội dung hợp đồng lên mạng cho đối thủ cùng xem.",
+            "C. Private Blockchain do duy nhất 1 ngân hàng nắm toàn quyền sửa xóa sổ cái.",
+            "D. Lưu trữ chung trên một file Excel gửi qua email hàng ngày."
+        ],
+        answer: "A",
+        explanation: "Consortium Blockchain (Federated) là lựa chọn tối ưu cho hợp tác đa tổ chức: chia sẻ quyền xác thực giữa các thành viên đại diện (tránh điểm yếu đơn lẻ), tốc độ cao và hỗ trợ Private Channels để bảo mật nội dung giao dịch giữa từng nhóm đối tác."
+    },
+    {
+        id: 178,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Một bệnh viện tuyến trung ương muốn ứng dụng Blockchain vào hồ sơ bệnh án điện tử để chống sửa đổi lịch sử khám chữa bệnh nhưng vẫn tuyệt đối không làm lộ thông tin cá nhân bệnh nhân ra công chúng. Kiến trúc bảo mật nào là CHUẨN xác nhất?",
+        options: [
+            "A. Đưa toàn bộ file bệnh án và ảnh chụp X-quang lên mạng Ethereum công khai.",
+            "B. Lưu bệnh án chi tiết ở lớp Off-chain có mã hóa & phân quyền truy cập (bệnh nhân chủ động cấp/thu hồi quyền), và chỉ neo mã băm SHA-256 + dấu thời gian lên Blockchain (ưu tiên mạng cấp phép).",
+            "C. Không dùng hàm băm, chỉ công khai tên bệnh nhân và kết quả xét nghiệm lên Block Explorer.",
+            "D. Lưu toàn bộ bệnh án vào phần Metadata của NFT công khai."
+        ],
+        answer: "B",
+        explanation: "Khi dữ liệu vừa nhạy cảm về pháp lý/riêng tư vừa cần tính toàn vẹn chống gian lận, kiến trúc chuẩn là Hybrid (Off-chain mã hóa + phân quyền truy cập, On-chain chỉ lưu mã băm SHA-256 và vết kiểm toán)."
+    },
+    {
+        id: 179,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Khi nào người dùng tiền mã hóa nên phân tách tài sản giữa Ví nóng (Hot Wallet) và Ví lạnh / Ví cứng (Cold / Hardware Wallet) để đảm bảo an toàn thực tế?",
+        options: [
+            "A. Luôn để 100% tài sản lớn trên Ví nóng để dễ kết nối với mọi trang web airdrop lạ.",
+            "B. Dùng Ví nóng chỉ chứa lượng tài sản nhỏ phục vụ giao dịch hằng ngày hoặc tương tác DApp; còn tài sản giá trị lớn, tích trữ dài hạn phải lưu trên Ví lạnh (cô lập Private Key ngoại tuyến).",
+            "C. Dùng Ví lạnh cho mọi giao dịch mua cà phê nhỏ lẻ mỗi ngày vì Ví lạnh luôn kết nối Wi-Fi.",
+            "D. Không cần phân tách, chỉ cần chụp ảnh Seed Phrase lưu trên Google Drive là đủ an toàn."
+        ],
+        answer: "B",
+        explanation: "Nguyên tắc quản trị rủi ro ví Web3: tách bạch ví giao dịch hằng ngày (Hot Wallet, chứa số dư nhỏ để giới hạn thiệt hại nếu dính mã độc/Phishing) và ví két sắt dài hạn (Cold/Hardware Wallet, lưu Private Key hoàn toàn ngoại tuyến)."
+    },
+    {
+        id: 180,
+        group: "Nhóm F",
+        level: "Vận dụng",
+        question: "Bạn nhận được một đường link 'nhận thưởng 500 USDT miễn phí' trên mạng xã hội. Khi bấm vào, trang web yêu cầu kết nối ví và ký lệnh 'Approve / SetApprovalForAll' (hoặc nhập 12/24 từ Seed Phrase). Đây là tình huống gì và cách xử lý đúng là gì?",
+        options: [
+            "A. Đây là chương trình khuyến mãi chính thức của mạng Blockchain, nên nhập ngay Seed Phrase để nhận thưởng.",
+            "B. Đây là hình thức tấn công giả mạo (Phishing) nhằm chiếm đoạt quyền rút sạch tài sản trong ví; cần lập tức thoát trang, không ký lệnh/không nhập Seed Phrase, và kiểm tra thu hồi Token Approval nếu lỡ cấp quyền.",
+            "C. Chỉ cần ký lệnh Approve nhưng không nhập Seed Phrase thì tài sản vẫn an toàn 100%.",
+            "D. Nên chuyển thêm ETH vào ví để trả phí nhận thưởng nhanh hơn."
+        ],
+        answer: "B",
+        explanation: "Kẻ xấu thường dùng chiêu trò Phishing (airdrop giả) để lừa người dùng lộ Seed Phrase hoặc ký lệnh cấp quyền chi tiêu không giới hạn (Token Allowance / SetApprovalForAll), từ đó rút cạn toàn bộ token/NFT trong ví mà không cần biết Seed Phrase."
     }
 ];
 
@@ -1836,5 +2599,15 @@ const TECH_KEYWORDS = [
     "The Merge", "Halving", "Block Reward", "Stablecoin", "USDT", "Gas Fee",
     "Validator", "Satoshi Nakamoto", "Satoshi", "Whale", "Hot Wallet",
     "Cold Wallet", "Hardware Wallet", "Vending Machine", "Nick Szabo",
-    "Proxy", "Blockchain", "CIP-25", "RWA", "QR"
+    "Proxy", "Blockchain", "CIP-25", "RWA", "QR",
+    "Consortium Blockchain", "Private Channels", "Proof of History", "PoH",
+    "Relay Chain", "Parachains", "Read Contract", "Write Contract",
+    "Token Approval", "Full Node", "Light Node", "Single Point of Failure",
+    "Pseudonymous", "Anonymous", "GDPR", "KYC", "Internal Txns",
+    "Block Header", "Block Body", "Merkle Root", "Nonce", "Keccak-256",
+    "RIPEMD-160", "IPFS", "E-money", "Virtual Currency", "CBDC",
+    "e-CNY", "Oracle Token", "Governance Token", "Daedalus", "Lace",
+    "Delegation", "Stake Pool", "Epoch", "Slot", "Confirmations",
+    "Faucet", "UTXO", "Mempool", "Phishing", "SetApprovalForAll",
+    "Garbage In, Garbage Out", "Hard Fork", "The DAO"
 ];
