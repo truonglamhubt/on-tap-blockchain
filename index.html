@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Tập Blockchain 72 Câu (8 Tuần Sau) — ThS. Nguyễn Trường Lâm | HUBT</title>
+    <title>Ôn Tập Blockchain 136 Câu (Tổng Hợp Toàn Học Phần) — ThS. Nguyễn Trường Lâm | HUBT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -565,99 +565,6 @@
             color: #f8fafc;
             margin-bottom: 16px;
             line-height: 1.55;
-        }
-
-        /* Embedded Question Visuals (Diagrams / Status Cards) */
-        .q-visual-box {
-            background: rgba(4, 13, 26, 0.78);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: var(--radius-sm);
-            padding: 14px 16px;
-            margin: 0 0 16px 0;
-            box-shadow: inset 0 0 18px rgba(37, 99, 235, 0.14);
-        }
-        .q-visual-title {
-            font-size: 0.82rem;
-            font-weight: 900;
-            letter-spacing: 0.6px;
-            color: var(--neon-cyan);
-            margin-bottom: 10px;
-            padding-bottom: 7px;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        }
-        .q-visual-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .q-v-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 0.88rem;
-            padding: 6px 10px;
-            background: rgba(15, 38, 70, 0.55);
-            border-radius: 8px;
-        }
-        .q-v-label {
-            color: #cbd5e1;
-            font-weight: 600;
-        }
-        .q-v-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.84rem;
-            color: #7dd3fc;
-            background: rgba(56, 189, 248, 0.12);
-            padding: 2px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-        }
-        .q-v-code.err {
-            color: #fda4af;
-            background: rgba(244, 63, 94, 0.15);
-            border-color: rgba(244, 63, 94, 0.45);
-        }
-        .q-v-badge {
-            font-size: 0.8rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .q-v-badge.ok {
-            background: rgba(16, 185, 129, 0.16);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.5);
-        }
-        .q-v-badge.err {
-            background: rgba(244, 63, 94, 0.18);
-            color: #fda4af;
-            border: 1px solid rgba(244, 63, 94, 0.55);
-        }
-        .q-v-badge.info {
-            background: rgba(56, 189, 248, 0.15);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-        }
-        .q-visual-svg {
-            width: 100%;
-            max-width: 560px;
-            height: auto;
-            display: block;
-            margin: 6px auto 8px auto;
-        }
-        .q-visual-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.84rem;
-            color: #cbd5e1;
-            padding-top: 8px;
-            border-top: 1px solid rgba(148, 163, 184, 0.18);
         }
 
         .options-list {
@@ -1668,21 +1575,21 @@
     <div id="screen-login">
         <div class="login-card">
             <div class="school-badge">Đại học Kinh doanh và Công nghệ Hà Nội • Khoa CNTT</div>
-            <div class="course-title">Tin học ứng dụng (Học phần 4 - Blockchain • Ôn tập 8 tuần sau)</div>
+            <div class="course-title">Tin học ứng dụng (Học phần 4 - Blockchain • Ôn tập Tổng hợp)</div>
             <h1 class="exam-title">HỆ THỐNG THI TRẮC NGHIỆM BLOCKCHAIN</h1>
 
             <div class="opening-hook">
-                ⚡ Chinh phục <span>72 câu hỏi thực chiến Blockchain</span> — Sẵn sàng bứt phá điểm <span>A+</span> học phần 4!
+                ⚡ Chinh phục <span id="hook-total-q">136 câu hỏi tổng hợp Blockchain</span> — Sẵn sàng bứt phá điểm <span>A+</span> học phần 4!
             </div>
 
             <div class="exam-meta-box">
                 <div class="exam-meta-item">
                     <span>Số lượng</span>
-                    <strong>72 Câu</strong>
+                    <strong>136 Câu</strong>
                 </div>
                 <div class="exam-meta-item time">
                     <span>Thời gian</span>
-                    <strong>45 Phút ⏱️</strong>
+                    <strong>60 Phút ⏱️</strong>
                 </div>
                 <div class="exam-meta-item">
                     <span>Thang điểm</span>
@@ -1711,14 +1618,14 @@
                 <input type="text" id="inp-class" class="form-input" placeholder="Ví dụ: TH28.01 - Khoa CNTT" value="Lớp Tin học ứng dụng HP4">
             </div>
 
-            <button class="btn-start" onclick="handleStartExam()">🚀 BẮT ĐẦU VÀO PHÒNG THI (45 PHÚT)</button>
+            <button class="btn-start" onclick="handleStartExam()">🚀 BẮT ĐẦU VÀO PHÒNG THI (60 PHÚT)</button>
 
             <div class="login-author-footer">
                 <div class="author-pill">
                     <span>👨‍🏫 Biên tập và hệ thống hóa:</span>
                     <span class="author-glow">ThS. Nguyễn Trường Lâm</span>
                 </div>
-                <span>Hệ thống tự động chấm điểm, phân tích 3 nhóm năng lực & giải thích chi tiết từng câu.</span>
+                <span>Hệ thống tự động chấm điểm, phân tích <span id="login-group-count">4</span> nhóm năng lực & giải thích chi tiết từng câu.</span>
             </div>
         </div>
     </div>
@@ -1735,18 +1642,18 @@
                         <span>• MSV: <strong id="disp-student-mssv">...</strong></span>
                     </div>
                     <div class="header-author-mini">
-                        HP4 Blockchain (8 tuần sau) • Biên tập và hệ thống hóa: <span class="author-glow">ThS. Nguyễn Trường Lâm</span>
+                        <span id="header-short-course">HP4 Blockchain (Tổng hợp 136 câu)</span> • Biên tập và hệ thống hóa: <span class="author-glow">ThS. Nguyễn Trường Lâm</span>
                     </div>
                 </div>
 
                 <div class="header-controls">
                     <div class="exam-timer-box" id="timer-box" title="Thời gian đếm ngược">
                         <span>⏳</span>
-                        <span id="disp-timer">45:00</span>
+                        <span id="disp-timer">60:00</span>
                     </div>
 
                     <div class="exam-progress-box">
-                        <span id="disp-progress-text">0/72 câu (0%)</span>
+                        <span id="disp-progress-text">0/136 câu (0%)</span>
                         <div class="progress-bar-wrap">
                             <div class="progress-bar-fill" id="disp-progress-fill"></div>
                         </div>
@@ -1766,13 +1673,13 @@
                 <div class="palette-header">
                     <div class="palette-title">
                         <span>📋 Mục Lục</span>
-                        <span style="font-size:0.85rem; color:#f8fafc;" id="palette-status">0/72</span>
+                        <span style="font-size:0.85rem; color:#f8fafc;" id="palette-status">0/136</span>
                     </div>
                     <button class="palette-close-btn" onclick="togglePaletteDrawer(false)">✕ Đóng</button>
                 </div>
 
                 <div class="palette-filters">
-                    <button class="pal-filter-btn active" id="pfilter-all" onclick="setPaletteFilter('all')">Tất cả (72)</button>
+                    <button class="pal-filter-btn active" id="pfilter-all" onclick="setPaletteFilter('all')">Tất cả (136)</button>
                     <button class="pal-filter-btn" id="pfilter-unanswered" onclick="setPaletteFilter('unanswered')">Chưa làm</button>
                     <button class="pal-filter-btn" id="pfilter-flagged" onclick="setPaletteFilter('flagged')">⭐ Đánh dấu</button>
                 </div>
@@ -1802,7 +1709,7 @@
         </footer>
 
         <button class="fab-palette" id="fab-palette" onclick="togglePaletteDrawer(true)">
-            📋 Mục lục (<span id="fab-count">0/72</span>)
+            📋 Mục lục (<span id="fab-count">0/136</span>)
         </button>
     </div>
 
@@ -1814,7 +1721,7 @@
             <div class="result-hero">
                 <div class="result-school">Đại học Kinh doanh và Công nghệ Hà Nội • Khoa CNTT</div>
                 <div style="font-size:0.88rem; color:var(--neon-yellow); font-weight:700; margin-bottom:6px;">
-                    Tin học ứng dụng (Học phần 4 - Blockchain • Ôn tập 8 tuần sau)
+                    Tin học ứng dụng (Học phần 4 - Blockchain • Ôn tập Tổng hợp)
                 </div>
                 <h1 class="result-title">GIẤY CHỨNG NHẬN KẾT QUẢ ÔN TẬP</h1>
                 <p style="margin:6px 0 0 0; color:#e2e8f0; font-size:1rem;">
@@ -1846,7 +1753,7 @@
             <div class="result-stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Số Câu Đúng</div>
-                    <div class="stat-value" style="color:var(--neon-green);" id="res-correct-count">0 / 72</div>
+                    <div class="stat-value" style="color:var(--neon-green);" id="res-correct-count">0 / 136</div>
                     <div style="font-size:0.82rem; color:var(--text-sub);" id="res-correct-percent">0% chính xác</div>
                 </div>
                 <div class="stat-card">
@@ -1866,7 +1773,7 @@
                 </div>
             </div>
 
-            <h3 class="section-heading">📊 Phân Tích Năng Lực Theo 3 Chuyên Đề (72 Câu)</h3>
+            <h3 class="section-heading">📊 <span id="res-breakdown-heading">Phân Tích Năng Lực Theo 4 Chuyên Đề (136 Câu)</span></h3>
             <div class="table-responsive">
                 <table class="breakdown-table">
                     <thead>
@@ -1881,9 +1788,9 @@
                 </table>
             </div>
 
-            <h3 class="section-heading">📝 Xem Lại Chi Tiết 72 Câu Hỏi & Giải Thích Học Thuật</h3>
+            <h3 class="section-heading">📝 <span id="res-review-heading">Xem Lại Chi Tiết 136 Câu Hỏi & Giải Thích Học Thuật</span></h3>
             <div class="review-filter-bar">
-                <button class="rev-filter-btn active" id="rfilter-all" onclick="setReviewFilter('all')">Tất cả (72)</button>
+                <button class="rev-filter-btn active" id="rfilter-all" onclick="setReviewFilter('all')">Tất cả (136)</button>
                 <button class="rev-filter-btn" id="rfilter-wrong" onclick="setReviewFilter('wrong')">❌ Chỉ xem câu sai / bỏ trống</button>
                 <button class="rev-filter-btn" id="rfilter-correct" onclick="setReviewFilter('correct')">✅ Chỉ xem câu đúng</button>
             </div>
@@ -1937,6 +1844,36 @@
         let currentPaletteFilter = "all";
         let currentReviewFilter = "all";
 
+        function prepareActiveQuestions() {
+            const grouped = {};
+            const groupOrder = Object.keys(GROUP_META);
+            groupOrder.forEach((g) => { grouped[g] = []; });
+
+            rawQuestions.forEach((q) => {
+                if (!grouped[q.group]) {
+                    grouped[q.group] = [];
+                    groupOrder.push(q.group);
+                }
+                grouped[q.group].push({ ...q });
+            });
+
+            const result = [];
+            let displayIndex = 1;
+            groupOrder.forEach((g) => {
+                const list = grouped[g];
+                if (EXAM_CONFIG.shuffleQuestions) {
+                    for (let i = list.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [list[i], list[j]] = [list[j], list[i]];
+                    }
+                }
+                list.forEach((item) => {
+                    result.push({ ...item, id: displayIndex++, origId: item.id });
+                });
+            });
+            activeQuestions = result;
+        }
+
         const EXAM_DURATION_SECONDS = (EXAM_CONFIG.durationMinutes || 45) * 60;
         let secondsRemaining = EXAM_DURATION_SECONDS;
         let secondsElapsed = 0;
@@ -1948,37 +1885,6 @@
         const EMAIL_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TEACHER_EMAIL}`;
         let lastSubmissionPayload = null;
         let lastMailtoHref = "";
-
-        // Xáo trộn câu hỏi theo từng nhóm (Fisher-Yates) để giữ nguyên bố cục 3 phần
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        function buildActiveQuestions() {
-            if (!EXAM_CONFIG.shuffleQuestions) {
-                return [...rawQuestions];
-            }
-            const groupOrder = Object.keys(GROUP_META);
-            const grouped = {};
-            rawQuestions.forEach((q) => {
-                if (!grouped[q.group]) grouped[q.group] = [];
-                grouped[q.group].push(q);
-            });
-            const result = [];
-            groupOrder.forEach((g) => {
-                if (grouped[g]) result.push(...shuffleArray(grouped[g]));
-            });
-            // Append any group not listed in GROUP_META
-            Object.keys(grouped).forEach((g) => {
-                if (!groupOrder.includes(g)) result.push(...shuffleArray(grouped[g]));
-            });
-            return result;
-        }
 
         // ==========================================
         // 1. LOGIN & START EXAM
@@ -2009,7 +1915,7 @@
             document.getElementById("disp-student-name").innerText = studentInfo.name;
             document.getElementById("disp-student-mssv").innerText = studentInfo.mssv;
 
-            activeQuestions = buildActiveQuestions();
+            prepareActiveQuestions();
             renderExamQuestions();
             renderPalette();
             updateProgress();
@@ -2032,8 +1938,7 @@
 
             let currentGroup = "";
 
-            activeQuestions.forEach((q, idx) => {
-                const displayNum = idx + 1;
+            activeQuestions.forEach((q) => {
                 if (q.group !== currentGroup) {
                     currentGroup = q.group;
                     const meta = GROUP_META[currentGroup];
@@ -2064,7 +1969,7 @@
                 card.innerHTML = `
                     <div class="q-header">
                         <div class="q-header-left">
-                            <span class="q-badge">CÂU ${displayNum}</span>
+                            <span class="q-badge">CÂU ${q.id}</span>
                             <span class="q-part-tag">${q.group}</span>
                         </div>
                         <button type="button" class="btn-flag" id="flag-btn-${q.id}" onclick="toggleFlag(${q.id})">
@@ -2072,7 +1977,6 @@
                         </button>
                     </div>
                     <div class="q-title">${q.question}</div>
-                    ${q.visual ? q.visual : ""}
                     <div class="options-list">${optionsHtml}</div>
                 `;
 
@@ -2084,11 +1988,11 @@
             const grid = document.getElementById("palette-grid-container");
             grid.innerHTML = "";
 
-            activeQuestions.forEach((q, idx) => {
+            activeQuestions.forEach((q) => {
                 const btn = document.createElement("a");
                 btn.className = "palette-btn";
                 btn.id = `pal-${q.id}`;
-                btn.innerText = idx + 1;
+                btn.innerText = q.id;
                 btn.href = `#qcard-${q.id}`;
                 btn.onclick = () => {
                     if (window.innerWidth < 1024) togglePaletteDrawer(false);
@@ -2149,7 +2053,7 @@
 
         function updateProgress() {
             const answeredCount = Object.keys(userAnswers).length;
-            const total = rawQuestions.length;
+            const total = activeQuestions.length;
             const percent = Math.round((answeredCount / total) * 100);
 
             document.getElementById("disp-progress-text").innerText = `${answeredCount}/${total} câu (${percent}%)`;
@@ -2161,7 +2065,7 @@
         }
 
         function updateFilterCounts() {
-            const total = rawQuestions.length;
+            const total = activeQuestions.length;
             const answeredCount = Object.keys(userAnswers).length;
             const unansweredCount = total - answeredCount;
             const flaggedCount = Object.values(flaggedQuestions).filter(Boolean).length;
@@ -2220,7 +2124,7 @@
 
         function checkMilestones() {
             const count = Object.keys(userAnswers).length;
-            const total = rawQuestions.length;
+            const total = activeQuestions.length;
             const m25 = Math.max(1, Math.round(total * 0.25));
             const m50 = Math.max(1, Math.round(total * 0.50));
             const m75 = Math.max(1, Math.round(total * 0.75));
@@ -2291,7 +2195,7 @@
         // 5. MODAL CONFIRMATION & SUBMISSION
         // ==========================================
         function confirmSubmitExam() {
-            const total = rawQuestions.length;
+            const total = activeQuestions.length;
             const answered = Object.keys(userAnswers).length;
             const unanswered = total - answered;
             const flagged = Object.values(flaggedQuestions).filter(Boolean).length;
@@ -2315,8 +2219,8 @@
                 if (flagged > 0) warningLines.push(`Bạn có <strong style="color:var(--neon-yellow);">${flagged} câu đang đánh dấu ⭐ cần xem lại</strong>.`);
                 descEl.innerHTML = `${pillsHtml}<p style="margin:12px 0 0 0;">${warningLines.join("<br>")}<br><br>Bạn có chắc chắn muốn khóa bài và chấm điểm ngay?</p>`;
             } else {
-                titleEl.innerHTML = `<span style="color:var(--neon-green);">✓ Sẵn Sàng Nộp Bài (72/72 Câu)!</span>`;
-                descEl.innerHTML = `${pillsHtml}<p style="margin:12px 0 0 0;">Chúc mừng bạn đã hoàn thành trọn vẹn 72 câu hỏi và không còn câu nào bị bỏ trống. Bấm xác nhận để xem kết quả chi tiết!</p>`;
+                titleEl.innerHTML = `<span style="color:var(--neon-green);">✓ Sẵn Sàng Nộp Bài (${total}/${total} Câu)!</span>`;
+                descEl.innerHTML = `${pillsHtml}<p style="margin:12px 0 0 0;">Chúc mừng bạn đã hoàn thành trọn vẹn ${total} câu hỏi và không còn câu nào bị bỏ trống. Bấm xác nhận để xem kết quả chi tiết!</p>`;
             }
 
             modal.style.display = "flex";
@@ -2355,7 +2259,7 @@
                 }
             });
 
-            const total = rawQuestions.length;
+            const total = activeQuestions.length;
             const score10Num = (correctCount / total) * 10;
             const score10 = score10Num.toFixed(2);
             const score100 = Math.round((correctCount / total) * 100);
@@ -2462,15 +2366,16 @@
                 "Số câu đúng": `${correctCount} / ${total} (${percent}%)`,
                 "Số câu sai": `${wrongCount}`,
                 "Số câu bỏ trống": `${emptyCount}`,
-                "Nhóm A (Nền tảng)": `${groupStats["Nhóm A"].correct} / ${groupStats["Nhóm A"].total}`,
-                "Nhóm B (Phân tích & Tình huống)": `${groupStats["Nhóm B"].correct} / ${groupStats["Nhóm B"].total}`,
-                "Nhóm C (Escrow, CĐS & DAO)": `${groupStats["Nhóm C"].correct} / ${groupStats["Nhóm C"].total}`,
+                ...Object.fromEntries(Object.keys(groupStats).map((gKey) => [
+                    GROUP_META[gKey] ? GROUP_META[gKey].title : gKey,
+                    `${groupStats[gKey].correct} / ${groupStats[gKey].total}`
+                ])),
                 "Thời gian làm bài": `${spentMins} phút ${spentSecs} giây${autoNote}`,
                 "Thời điểm nộp bài": submitTimeStr
             };
 
             const plainBody = [
-                "KẾT QUẢ BÀI THI ÔN TẬP BLOCKCHAIN (72 CÂU - 8 TUẦN SAU)",
+                "KẾT QUẢ BÀI THI ÔN TẬP BLOCKCHAIN (${total} CÂU - TỔNG HỢP)",
                 "--------------------------------------------------",
                 `Họ và tên: ${studentInfo.name}`,
                 `Mã sinh viên (MSV): ${studentInfo.mssv}`,
@@ -2478,7 +2383,7 @@
                 `Điểm (Thang 10): ${score10} / 10 (${score100}/100)`,
                 `Xếp loại: ${badgeEl.innerText}`,
                 `Kết quả: Đúng ${correctCount}/${total} (${percent}%) | Sai: ${wrongCount} | Bỏ trống: ${emptyCount}`,
-                `Nhóm A: ${groupStats["Nhóm A"].correct}/${groupStats["Nhóm A"].total} | Nhóm B: ${groupStats["Nhóm B"].correct}/${groupStats["Nhóm B"].total} | Nhóm C: ${groupStats["Nhóm C"].correct}/${groupStats["Nhóm C"].total}`,
+                Object.keys(groupStats).map((gKey) => `${gKey}: ${groupStats[gKey].correct}/${groupStats[gKey].total}`).join(" | "),
                 `Thời gian làm bài: ${spentMins} phút ${spentSecs} giây${autoNote}`,
                 `Thời điểm nộp bài: ${submitTimeStr}`
             ].join("\n");
@@ -2538,8 +2443,7 @@
 
             let shown = 0;
 
-            activeQuestions.forEach((q, idx) => {
-                const displayNum = idx + 1;
+            activeQuestions.forEach((q) => {
                 const userAns = userAnswers[q.id];
                 const isCorrect = userAns === q.answer;
                 const isUnanswered = !userAns;
@@ -2590,13 +2494,12 @@
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span class="q-badge">CÂU ${displayNum} • ${q.group}</span>
+                            <span class="q-badge">CÂU ${q.id} • ${q.group}</span>
                             ${flagTag}
                         </div>
                         ${statusBadge}
                     </div>
                     <div class="q-title">${q.question}</div>
-                    ${q.visual ? q.visual : ""}
                     <div style="margin-bottom:10px;">${optsHtml}</div>
                     <div class="review-explanation">
                         💡 <strong>Giải thích chuẩn học thuật:</strong> ${highlightKeywords(q.explanation)}
@@ -2676,7 +2579,7 @@
         // 7. RESTART QUIZ
         // ==========================================
         function restartQuiz() {
-            if (!confirm("Bạn có chắc chắn muốn làm lại bài thi 72 câu từ đầu?")) return;
+            if (!confirm("Bạn có chắc chắn muốn làm lại bài thi ${activeQuestions.length} câu từ đầu?")) return;
 
             userAnswers = {};
             flaggedQuestions = {};
@@ -2700,7 +2603,8 @@
                 return;
             }
             const totalQ = rawQuestions.length;
-            const mins = EXAM_CONFIG.durationMinutes || 45;
+            const totalGroups = Object.keys(GROUP_META).length;
+            const mins = EXAM_CONFIG.durationMinutes || 60;
             document.title = EXAM_CONFIG.pageTitle;
             const inpClass = document.getElementById("inp-class");
             if (inpClass && EXAM_CONFIG.defaultClassName) inpClass.value = EXAM_CONFIG.defaultClassName;
@@ -2713,6 +2617,16 @@
             }
             const startBtn = document.querySelector(".btn-start");
             if (startBtn) startBtn.innerText = `🚀 BẮT ĐẦU VÀO PHÒNG THI (${mins} PHÚT)`;
+            const hookQ = document.getElementById("hook-total-q");
+            if (hookQ) hookQ.innerText = `${totalQ} câu hỏi tổng hợp Blockchain`;
+            const loginGroupCount = document.getElementById("login-group-count");
+            if (loginGroupCount) loginGroupCount.innerText = totalGroups;
+            const shortCourse = document.getElementById("header-short-course");
+            if (shortCourse && EXAM_CONFIG.shortCourseName) shortCourse.innerText = EXAM_CONFIG.shortCourseName;
+            const bdHeading = document.getElementById("res-breakdown-heading");
+            if (bdHeading) bdHeading.innerText = `Phân Tích Năng Lực Theo ${totalGroups} Chuyên Đề (${totalQ} Câu)`;
+            const revHeading = document.getElementById("res-review-heading");
+            if (revHeading) revHeading.innerText = `Xem Lại Chi Tiết ${totalQ} Câu Hỏi & Giải Thích Học Thuật`;
         });
     </script>
 </body>
