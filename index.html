@@ -598,6 +598,62 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
+    .student-quiz-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--blue-primary);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+    }
+    .student-quiz-banner .stu-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+    .student-quiz-banner .stu-item strong {
+      color: var(--text);
+    }
+    .payment-guide-box {
+      margin: 10px 0 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .payment-guide-box ul {
+      margin: 8px 0 8px 18px;
+    }
+    .payment-guide-box li {
+      margin-bottom: 4px;
+    }
+    .copy-chip-btn {
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--blue-primary);
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-chip-btn:hover {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+
     .study-action-bar {
       display: flex;
       justify-content: flex-end;
@@ -776,6 +832,11 @@
 
     <!-- QUIZ VIEW -->
     <section id="quizView" class="hidden">
+      <div class="student-quiz-banner" id="quizStudentBanner">
+        <span class="stu-item">👤 Họ tên: <strong id="quizStuName">...</strong></span>
+        <span class="stu-item">🆔 Mã SV: <strong id="quizStuId">...</strong></span>
+        <span class="stu-item">🏫 Lớp: <strong id="quizStuClass">...</strong></span>
+      </div>
       <div class="quiz-layout">
         <div>
           <div class="card">
@@ -848,9 +909,25 @@
             <span class="pill-status wait" id="resultUnlockBadge">Đang khóa</span>
           </div>
           <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
-            Sinh viên cần nhập mã mở khóa hãy gửi yêu cầu để xem chi tiết đáp án &amp; giải thích.
+            Nhấp vào đây để xem hướng dẫn mở khóa, nhập mã hoặc gửi yêu cầu tới Giảng viên.
           </div>
           <div id="resultUnlockPanel" class="unlock-drawer" onclick="event.stopPropagation()">
+            <div class="payment-guide-box">
+              <div><strong>🔓 Mở khóa Toàn bộ Đáp án &amp; Giải thích Chi tiết</strong></div>
+              <div style="margin-top:4px; color:var(--muted);">
+                Thay vì tốn tiền in tài liệu giấy hay lướt file PDF thụ động rất dễ quên, hệ thống giúp bạn ôn tập <strong>nhanh hơn – nhớ lâu hơn – tiện lợi mọi lúc</strong> với chế độ luyện tập, tự động lọc câu sai và giải thích rõ bản chất từng câu hỏi.
+              </div>
+              <div style="margin-top:6px;">
+                Để mở khóa toàn bộ đáp án &amp; giải thích chi tiết (sử dụng xuyên suốt kỳ ôn tập), bạn vui lòng đóng góp <strong>20.000 VNĐ</strong> phí duy trì hệ thống:
+              </div>
+              <ul>
+                <li><strong>Số tài khoản:</strong> <code class="code-badge">1366333666888</code> — <strong>Ngân hàng MB Bank</strong> <button type="button" class="copy-chip-btn" onclick="copyTextQuick('1366333666888', this)">Sao chép STK</button></li>
+                <li><strong>Chủ tài khoản:</strong> Nguyễn Trường Lâm</li>
+                <li><strong>Nội dung chuyển khoản:</strong> <code class="code-badge" id="resultTransferContent">HoTenVaLop</code> <button type="button" class="copy-chip-btn" onclick="copyTextQuick(getSuggestedTransferContent(), this)">Sao chép nội dung</button></li>
+                <li><strong>Zalo hỗ trợ &amp; nhận mã nhanh:</strong> <code class="code-badge">0941368888</code></li>
+              </ul>
+              <div style="font-size:0.82rem; color:var(--muted);"><em>Sau khi chuyển khoản, bấm nút <strong>Gửi yêu cầu tới Giảng viên</strong> bên dưới để nhận mã mở khóa riêng.</em></div>
+            </div>
             <div class="unlock-row">
               <input type="text" id="resultCodeInput" class="unlock-input" placeholder="Nhập mã mở khóa (VD: BC-QALL-...)" />
               <button type="button" class="btn btn-sm btn-green" onclick="applyResultUnlockCode()">Mở khóa</button>
@@ -887,9 +964,25 @@
             <span class="pill-status wait" id="studyUnlockStatusBadge">Đang khóa</span>
           </div>
           <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
-            Nhập mã mở khóa hãy gửi yêu cầu mở khóa.
+            Nhấp vào đây để xem hướng dẫn mở khóa, nhập mã hoặc gửi yêu cầu tới Giảng viên.
           </div>
           <div id="studyTopUnlockPanel" class="unlock-drawer" onclick="event.stopPropagation()">
+            <div class="payment-guide-box">
+              <div><strong>🔓 Mở khóa Toàn bộ Đáp án &amp; Giải thích Chi tiết</strong></div>
+              <div style="margin-top:4px; color:var(--muted);">
+                Thay vì tốn tiền in tài liệu giấy hay lướt file PDF thụ động rất dễ quên, hệ thống giúp bạn ôn tập <strong>nhanh hơn – nhớ lâu hơn – tiện lợi mọi lúc</strong> với chế độ luyện tập, tự động lọc câu sai và giải thích rõ bản chất từng câu hỏi.
+              </div>
+              <div style="margin-top:6px;">
+                Để mở khóa toàn bộ đáp án &amp; giải thích chi tiết (sử dụng xuyên suốt kỳ ôn tập), bạn vui lòng đóng góp <strong>20.000 VNĐ</strong> phí duy trì hệ thống:
+              </div>
+              <ul>
+                <li><strong>Số tài khoản:</strong> <code class="code-badge">1366333666888</code> — <strong>Ngân hàng MB Bank</strong> <button type="button" class="copy-chip-btn" onclick="copyTextQuick('1366333666888', this)">Sao chép STK</button></li>
+                <li><strong>Chủ tài khoản:</strong> Nguyễn Trường Lâm</li>
+                <li><strong>Nội dung chuyển khoản:</strong> <code class="code-badge" id="studyTransferContent">HoTenVaLop</code> <button type="button" class="copy-chip-btn" onclick="copyTextQuick(getSuggestedTransferContent(), this)">Sao chép nội dung</button></li>
+                <li><strong>Zalo hỗ trợ &amp; nhận mã nhanh:</strong> <code class="code-badge">0941368888</code></li>
+              </ul>
+              <div style="font-size:0.82rem; color:var(--muted);"><em>Sau khi chuyển khoản, bấm nút <strong>Gửi yêu cầu tới Giảng viên</strong> bên dưới để nhận mã mở khóa riêng.</em></div>
+            </div>
             <div class="unlock-row">
               <input type="text" id="studyTopCodeInput" class="unlock-input" placeholder="Nhập mã mở khóa (VD: BC-BANK-... hoặc BC-Q1-...)" />
               <button type="button" class="btn btn-sm btn-green" onclick="applyStudyTopCode()">Mở khóa</button>
@@ -1009,7 +1102,7 @@
 
     // Dán URL Web App Google Apps Script của thầy vào đây để đồng bộ 3 trang tính tiếng Việt:
     // DanhSachSinhVien | YeuCauMoKhoa | MaDaCap
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4N621U-M__0Pgjb5N0aedaS5IHdMGiwllXtfN3Pp8CV0qQzHXb9nbT9kyUGzPTsSw3Q/exec";
+    const APPS_SCRIPT_URL = "";
 
     const ADMIN_CREDENTIALS = {
       user: "Truonglamhubt",
@@ -1137,6 +1230,54 @@
       const s = new Set(getWrongIds());
       s.delete(id);
       saveJson(STORE_KEYS.wrong, [...s]);
+    }
+
+    function removeVietnameseTones(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .replace(/[^a-zA-Z0-9.]/g, "");
+    }
+
+    function getSuggestedTransferContent() {
+      const nameEl = document.getElementById("studentName");
+      const clsEl = document.getElementById("studentClass");
+      const rawName = (nameEl && nameEl.value.trim()) || "";
+      const rawCls = (clsEl && clsEl.value.trim()) || "";
+      if (!rawName && !rawCls) return "NguyenTruongLamTH31.13";
+      return `${removeVietnameseTones(rawName)}${removeVietnameseTones(rawCls)}` || "NguyenTruongLamTH31.13";
+    }
+
+    function updateTransferContentDisplay() {
+      const txt = getSuggestedTransferContent();
+      const rEl = document.getElementById("resultTransferContent");
+      const sEl = document.getElementById("studyTransferContent");
+      if (rEl) rEl.textContent = txt;
+      if (sEl) sEl.textContent = txt;
+    }
+
+    function copyTextQuick(text, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = "✓ Đã chép";
+            setTimeout(() => { btnEl.textContent = orig; }, 1500);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function updateQuizStudentBanner() {
+      const stu = getCurrentStudentIdentity();
+      const nEl = document.getElementById("quizStuName");
+      const iEl = document.getElementById("quizStuId");
+      const cEl = document.getElementById("quizStuClass");
+      if (nEl) nEl.textContent = stu.name;
+      if (iEl) iEl.textContent = stu.mssv;
+      if (cEl) cEl.textContent = stu.className;
     }
 
     function getCurrentStudentIdentity() {
@@ -1341,6 +1482,7 @@
       stopTimer();
       if (mode === "exam") startTimer();
 
+      updateQuizStudentBanner();
       showSection("quizView");
       renderQuestion();
       renderNav();
@@ -1572,7 +1714,7 @@
       const msgEl = document.getElementById(msgTargetId);
       if (msgEl) {
         msgEl.style.color = "var(--blue-primary)";
-        msgEl.textContent = `📩 Đã gửi yêu cầu (${targetLabel}). Vui lòng nhận mã từ trang Quản trị và nhập vào ô mở khóa.`;
+        msgEl.textContent = `📩 Đã gửi yêu cầu (${targetLabel}) tới Giảng viên (ThS. Nguyễn Trường Lâm). Vui lòng nhận mã từ trang Quản trị và nhập vào ô mở khóa.`;
       }
     }
 
@@ -1722,6 +1864,7 @@
       const reviewEl = document.getElementById("reviewList");
       reviewEl.innerHTML = "";
 
+      updateTransferContentDisplay();
       const reviewUnlocked = isItemUnlocked("ALL_BANK");
       const resUnlockBox = document.getElementById("resultUnlockBox");
       const resUnlockBtn = document.getElementById("resultUnlockBtn");
@@ -1883,6 +2026,7 @@
       const allUnlocked = adminMode || isItemUnlocked("ALL_BANK");
       const effectiveLocked = !adminMode && lockedByToggle && !allUnlocked;
 
+      updateTransferContentDisplay();
       const topBox = document.getElementById("studyTopUnlockBox");
       const badge = document.getElementById("studyUnlockStatusBadge");
       if (topBox) topBox.classList.toggle("hidden", adminMode || (!lockedByToggle && allUnlocked));
