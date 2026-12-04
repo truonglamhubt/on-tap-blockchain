@@ -706,6 +706,30 @@
       filter: brightness(1.1);
     }
 
+    .device-alert-box {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .device-alert-box .alert-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+    .device-alert-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     .study-action-bar {
       display: flex;
       justify-content: flex-end;
@@ -839,6 +863,16 @@
           </div>
         </div>
         <div id="homeLoginError" class="hidden" style="margin-top:12px; padding:10px 14px; border-radius:10px; background:var(--danger-bg); color:var(--danger); font-weight:700; font-size:0.88rem;"></div>
+        <div id="homeDeviceAlertBox" class="device-alert-box hidden">
+          <div class="alert-title">🚨 Cảnh báo vượt quá giới hạn thiết bị (Tối đa 2 thiết bị: 1 điện thoại, 1 laptop)</div>
+          <div id="homeDeviceAlertText">
+            Tài khoản này đã vượt quá giới hạn 2 thiết bị. Quyền truy cập mục Ngân hàng &amp; Giải thích của tài khoản đã bị khóa và báo động đã được gửi tới trang Quản trị. Nếu có thắc mắc, vui lòng liên hệ trực tiếp Zalo Thầy Nguyễn Trường Lâm (0941368888).
+          </div>
+          <div class="device-alert-actions">
+            <a class="zalo-open-btn" href="https://zalo.me/0941368888" target="_blank" rel="noopener">💬 Liên hệ Zalo Thầy (0941368888)</a>
+            <img class="zalo-qr-img" src="" alt="QR Zalo Nguyễn Trường Lâm" style="width:72px; height:auto; border-radius:8px; background:#fff; padding:2px; border:1px solid var(--border);" />
+          </div>
+        </div>
 
         <div class="controls-bar">
           <div class="control-group">
@@ -1068,6 +1102,16 @@
           </div>
         </div>
 
+                <div id="studyDeviceLockBox" class="device-alert-box hidden">
+          <div class="alert-title">🔒 Mục Ngân hàng &amp; Giải thích đã bị khóa do đăng nhập từ thiết bị thứ 3</div>
+          <div>
+            Mỗi sinh viên chỉ được sử dụng tối đa <strong>2 thiết bị (1 điện thoại, 1 laptop)</strong>. Hệ thống đã ghi nhận cảnh báo về trang Quản trị và khóa quyền xem Ngân hàng &amp; Giải thích trên tài khoản này. Nếu có thắc mắc, vui lòng nhắn trực tiếp Zalo Thầy qua số <strong>0941368888</strong>.
+          </div>
+          <div class="device-alert-actions">
+            <a class="zalo-open-btn" href="https://zalo.me/0941368888" target="_blank" rel="noopener">💬 Gửi thắc mắc qua Zalo 0941368888</a>
+            <img class="zalo-qr-img" src="" alt="QR Zalo Nguyễn Trường Lâm" style="width:78px; height:auto; border-radius:8px; background:#fff; padding:2px; border:1px solid var(--border);" />
+          </div>
+        </div>
         <div id="studyCount" style="font-size:0.88rem; color:var(--muted); margin-bottom:10px; font-weight:600;"></div>
         <div id="studyList"></div>
 
@@ -1132,6 +1176,7 @@
                 <th>Lớp</th>
                 <th>Câu đang làm</th>
                 <th>Số điểm khi hoàn thành</th>
+                <th>Thiết bị &amp; Cảnh báo</th>
                 <th>Trạng thái</th>
               </tr>
             </thead>
@@ -1178,7 +1223,7 @@
 
     // Dán URL Web App Google Apps Script của thầy vào đây để đồng bộ 3 trang tính tiếng Việt:
     // DanhSachSinhVien | YeuCauMoKhoa | MaDaCap
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4N621U-M__0Pgjb5N0aedaS5IHdMGiwllXtfN3Pp8CV0qQzHXb9nbT9kyUGzPTsSw3Q/exec";
+    const APPS_SCRIPT_URL = "";
 
     const ADMIN_CREDENTIALS = {
       user: "Truonglamhubt",
@@ -1376,6 +1421,126 @@
       if (cEl) cEl.textContent = stu.className;
     }
 
+    const MAX_ALLOWED_DEVICES = 2;
+    const DEVICE_ID_KEY = "bc_hubt_device_uid_v1";
+    const DEVICE_LOCKED_MAP_KEY = "bc_hubt_device_locked_map_v1";
+    const DEVICE_ALERTS_KEY = "bc_hubt_device_alerts_v1";
+
+    function getOrCreateDeviceInfo() {
+      const ua = navigator.userAgent || "";
+      const isPhone = /Android|iPhone|iPod|Windows Phone|Mobile/i.test(ua) && !/iPad|Tablet/i.test(ua);
+      const deviceType = isPhone ? "Điện thoại" : "Laptop / Máy tính";
+
+      let uid = "";
+      try {
+        uid = localStorage.getItem(DEVICE_ID_KEY) || "";
+        if (!uid) {
+          uid = (isPhone ? "PHN-" : "LAP-") + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+          localStorage.setItem(DEVICE_ID_KEY, uid);
+        }
+      } catch {
+        uid = (isPhone ? "PHN-" : "LAP-") + "TEMP";
+      }
+
+      return { uid, deviceType, label: `${deviceType} (${uid})` };
+    }
+
+    function isStudentDeviceLocked(mssv) {
+      if (!mssv || mssv === "CHUA_NHAP_MSV") return false;
+      const lockedMap = loadJson(DEVICE_LOCKED_MAP_KEY, {});
+      return !!lockedMap[mssv];
+    }
+
+    function setStudentDeviceLocked(mssv, lockedFlag) {
+      if (!mssv || mssv === "CHUA_NHAP_MSV") return;
+      const lockedMap = loadJson(DEVICE_LOCKED_MAP_KEY, {});
+      if (lockedFlag) lockedMap[mssv] = true;
+      else delete lockedMap[mssv];
+      saveJson(DEVICE_LOCKED_MAP_KEY, lockedMap);
+    }
+
+    function recordThirdDeviceAlert(stu, devInfo, devicesList) {
+      setStudentDeviceLocked(stu.mssv, true);
+
+      const alerts = loadJson(DEVICE_ALERTS_KEY, []);
+      const alertId = `DEV-ALERT-${Date.now()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+      const timeStr = new Date().toLocaleString("vi-VN");
+      const newAlert = {
+        alertId,
+        name: stu.name,
+        mssv: stu.mssv,
+        className: stu.className,
+        questionId: 0,
+        questionLabel: `🚨 BÁO ĐỘNG THIẾT BỊ THỨ 3 (${devInfo.label}) — Đã khóa Ngân hàng & Giải thích`,
+        createdAt: timeStr,
+        code: "KHOA_THIET_BI_3",
+        status: "Báo động (Đã khóa)",
+        deviceCount: devicesList.length,
+        devicesSummary: devicesList.join(" | ")
+      };
+
+      const existsSame = alerts.some(a => a.mssv === stu.mssv && a.devicesSummary === newAlert.devicesSummary);
+      if (!existsSame) {
+        alerts.unshift(newAlert);
+        saveJson(DEVICE_ALERTS_KEY, alerts);
+      }
+
+      const reqs = loadJson(STORE_KEYS.requests, []);
+      const existsInReq = reqs.some(r => r.reqId === alertId || (r.mssv === stu.mssv && r.code === "KHOA_THIET_BI_3" && r.questionLabel.includes(devInfo.uid)));
+      if (!existsInReq) {
+        reqs.unshift(newAlert);
+        saveJson(STORE_KEYS.requests, reqs);
+      }
+
+      callAppsScriptPost({
+        action: "deviceAlert",
+        alert: newAlert,
+        student: {
+          mssv: stu.mssv,
+          name: stu.name,
+          className: stu.className,
+          deviceLocked: true,
+          devicesList: devicesList,
+          updatedAt: timeStr
+        }
+      }).catch(() => {});
+
+      const homeBox = document.getElementById("homeDeviceAlertBox");
+      if (homeBox) {
+        homeBox.classList.remove("hidden");
+        updateTransferContentDisplay();
+      }
+    }
+
+    function evaluateDeviceAccessForStudent(stu) {
+      if (!stu || !stu.mssv || stu.mssv === "CHUA_NHAP_MSV") return { allowed: true, locked: false };
+      const devInfo = getOrCreateDeviceInfo();
+      const map = loadJson(STORE_KEYS.students, {});
+      const prev = map[stu.mssv] || {};
+      const registeredDevices = Array.isArray(prev.devices) ? [...prev.devices] : [];
+
+      if (prev.deviceLocked || isStudentDeviceLocked(stu.mssv)) {
+        setStudentDeviceLocked(stu.mssv, true);
+        return { allowed: false, locked: true, devInfo, devices: registeredDevices };
+      }
+
+      const alreadyKnown = registeredDevices.some(d => String(d).includes(devInfo.uid));
+      if (!alreadyKnown) {
+        if (registeredDevices.length >= MAX_ALLOWED_DEVICES) {
+          registeredDevices.push(devInfo.label);
+          prev.devices = registeredDevices;
+          prev.deviceLocked = true;
+          map[stu.mssv] = prev;
+          saveJson(STORE_KEYS.students, map);
+          recordThirdDeviceAlert(stu, devInfo, registeredDevices);
+          return { allowed: false, locked: true, devInfo, devices: registeredDevices };
+        }
+        registeredDevices.push(devInfo.label);
+      }
+
+      return { allowed: true, locked: false, devInfo, devices: registeredDevices };
+    }
+
     function getCurrentStudentIdentity() {
       const nameEl = document.getElementById("studentName");
       const idEl = document.getElementById("studentId");
@@ -1400,6 +1565,13 @@
         updatedAt: new Date().toLocaleString("vi-VN")
       };
 
+      const devInfo = getOrCreateDeviceInfo();
+      const devicesArr = Array.isArray(prev.devices) ? [...prev.devices] : [];
+      if (!devicesArr.some(d => String(d).includes(devInfo.uid)) && devicesArr.length < MAX_ALLOWED_DEVICES) {
+        devicesArr.push(devInfo.label);
+      }
+      const lockedState = !!(prev.deviceLocked || isStudentDeviceLocked(stu.mssv));
+
       const record = {
         ...prev,
         name: stu.name,
@@ -1409,6 +1581,8 @@
         totalQuestions: state.list.length || BANK_QUESTIONS.length,
         score: isCompleted ? (scoreText || prev.score) : (prev.completed ? prev.score : "Chưa hoàn thành"),
         completed: prev.completed || isCompleted,
+        devices: devicesArr,
+        deviceLocked: lockedState,
         updatedAt: new Date().toLocaleString("vi-VN")
       };
 
@@ -1526,6 +1700,16 @@
 
     function startQuiz(mode, customPool = null) {
       if (!validateStudentLogin()) return;
+      const stuNow = getCurrentStudentIdentity();
+      const devCheck = evaluateDeviceAccessForStudent(stuNow);
+      if (!devCheck.allowed) {
+        const errBox = document.getElementById("homeLoginError");
+        if (errBox) {
+          errBox.textContent = "🚨 Tài khoản đã vượt quá 2 thiết bị (1 điện thoại, 1 laptop). Hệ thống đã gửi báo động về trang Quản trị và khóa Ngân hàng & Giải thích.";
+          errBox.classList.remove("hidden");
+        }
+        return;
+      }
       const ch = document.getElementById("chapterSelect").value;
       const doShuffleQ = document.getElementById("shuffleQ").checked;
       const doShuffleOpt = document.getElementById("shuffleOpt").checked;
@@ -2101,6 +2285,12 @@
 
     function openStudy() {
       stopTimer();
+      if (!isAdminLoggedIn()) {
+        const stuNow = getCurrentStudentIdentity();
+        if (stuNow.mssv && stuNow.mssv !== "CHUA_NHAP_MSV") {
+          evaluateDeviceAccessForStudent(stuNow);
+        }
+      }
       showSection("studyView");
       renderStudy();
     }
@@ -2117,6 +2307,24 @@
       if (lockLabelEl) lockLabelEl.classList.toggle("hidden", adminMode);
       if (topUnlockBtn) topUnlockBtn.classList.toggle("hidden", adminMode);
       bottomUnlockBtns.forEach(b => b.classList.toggle("hidden", adminMode));
+
+      const stuNow = getCurrentStudentIdentity();
+      const deviceLockedForStudent = !adminMode && isStudentDeviceLocked(stuNow.mssv);
+      const devLockBanner = document.getElementById("studyDeviceLockBox");
+      const studyListEl = document.getElementById("studyList");
+      const studyCountEl = document.getElementById("studyCount");
+
+      if (devLockBanner) {
+        devLockBanner.classList.toggle("hidden", !deviceLockedForStudent);
+        if (deviceLockedForStudent) updateTransferContentDisplay();
+      }
+
+      if (deviceLockedForStudent) {
+        if (topBox) topBox.classList.add("hidden");
+        if (studyCountEl) studyCountEl.textContent = "🔒 Đã khóa truy cập Ngân hàng & Giải thích do vượt quá 2 thiết bị (1 điện thoại, 1 laptop).";
+        if (studyListEl) studyListEl.innerHTML = "";
+        return;
+      }
 
       const lockedByToggle = lockToggleEl ? lockToggleEl.checked : true;
       const allUnlocked = adminMode || isItemUnlocked("ALL_BANK");
@@ -2307,18 +2515,27 @@
       const stuBody = document.getElementById("adminStudentsBody");
 
       if (stuList.length === 0) {
-        stuBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">Chưa có dữ liệu sinh viên.</td></tr>`;
+        stuBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:18px;">Chưa có dữ liệu sinh viên.</td></tr>`;
       } else {
-        stuBody.innerHTML = stuList.map(s => `
+        stuBody.innerHTML = stuList.map(s => {
+          const devs = Array.isArray(s.devices) ? s.devices : [];
+          const devSummary = devs.length > 0 ? `${devs.length}/2 thiết bị: ${devs.join(", ")}` : "Chưa ghi nhận thiết bị";
+          const isDevAlert = !!s.deviceLocked || devs.length > MAX_ALLOWED_DEVICES;
+          const devBadge = isDevAlert
+            ? `<div style="margin-top:4px;"><span class="pill-status" style="background:var(--danger-bg); color:var(--danger);">🚨 Vượt 2 thiết bị (Đã khóa)</span></div>`
+            : `<div style="margin-top:4px;"><span class="pill-status done">✓ Trong giới hạn 2 thiết bị</span></div>`;
+          return `
           <tr>
             <td><strong>${escapeHtml(s.name)}</strong></td>
             <td>${escapeHtml(s.mssv)}</td>
             <td>${escapeHtml(s.className)}</td>
             <td>Câu ${s.currentQuestion || 1} / ${s.totalQuestions || BANK_QUESTIONS.length}</td>
             <td><strong>${escapeHtml(s.score || "Chưa hoàn thành")}</strong></td>
+            <td><div style="font-size:0.8rem;">${escapeHtml(devSummary)}</div>${devBadge}</td>
             <td><span class="pill-status ${s.completed ? "done" : "doing"}">${s.completed ? "Đã hoàn thành" : "Đang làm"}</span></td>
           </tr>
-        `).join("");
+        `;
+        }).join("");
       }
 
       const reqList = loadJson(STORE_KEYS.requests, []);
