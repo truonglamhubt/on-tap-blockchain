@@ -945,10 +945,13 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-green" onclick="openStudy()">📚 Ngân hàng &amp; Giải thích (Luôn mở)</button>
             <button type="button" class="btn btn-sm btn-primary" onclick="renderAdminDashboard()">🔄 Làm mới dữ liệu</button>
             <button type="button" class="btn btn-sm" onclick="goHome()">🏠 Về trang chủ</button>
+            <button type="button" class="btn btn-sm" style="border-color:var(--danger); color:var(--danger);" onclick="logoutAdmin()">🚪 Đăng xuất</button>
           </div>
         </div>
+        <div id="adminSyncStatus" style="margin-bottom:16px; padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:600; background:var(--blue-soft); color:var(--blue-dark);"></div>
 
         <h3 style="color:var(--blue-dark); margin-bottom:6px;">👨‍🎓 Danh sách sinh viên</h3>
         <div class="data-table-wrap" style="margin-bottom:24px;">
@@ -1082,10 +1085,28 @@
       return resp.json().catch(() => null);
     }
 
+    function isAdminLoggedIn() {
+      try { return sessionStorage.getItem("bc_ai_ui_admin_logged_in_v1") === "1"; }
+      catch { return false; }
+    }
+    function setAdminLoggedIn(val) {
+      try {
+        if (val) sessionStorage.setItem("bc_ai_ui_admin_logged_in_v1", "1");
+        else sessionStorage.removeItem("bc_ai_ui_admin_logged_in_v1");
+      } catch {}
+    }
+    function logoutAdmin() {
+      setAdminLoggedIn(false);
+      goHome();
+    }
+
     async function callAppsScriptGet(query) {
       if (!hasAppsScript()) return null;
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-      const resp = await fetch(`${APPS_SCRIPT_URL.trim()}${sep}${query}`);
+      const resp = await fetch(`${APPS_SCRIPT_URL.trim()}${sep}${query}&_t=${Date.now()}`, {
+        method: "GET",
+        cache: "no-store"
+      });
       return resp.json().catch(() => null);
     }
 
@@ -1505,6 +1526,7 @@
     }
 
     function isItemUnlocked(itemKey) {
+      if (isAdminLoggedIn()) return true;
       const set = getUnlockedSetForStudent();
       return set.has("ALL_BANK") || set.has(itemKey);
     }
@@ -1847,13 +1869,23 @@
     function renderStudy() {
       const kw = (document.getElementById("studySearch").value || "").toLowerCase().trim();
       const ch = document.getElementById("studyChapter").value;
-      const lockedByToggle = document.getElementById("lockExplanationsToggle").checked;
-      const allUnlocked = isItemUnlocked("ALL_BANK");
-      const effectiveLocked = lockedByToggle && !allUnlocked;
+      const adminMode = isAdminLoggedIn();
+      const lockToggleEl = document.getElementById("lockExplanationsToggle");
+      const lockLabelEl = lockToggleEl ? lockToggleEl.closest("label") : null;
+      const topUnlockBtn = document.querySelector('#studyView button[onclick="openStudyUnlockHelper()"]');
+      const bottomUnlockBtns = document.querySelectorAll('#studyView .study-action-bar button[onclick="openStudyUnlockHelper()"]');
+
+      if (lockLabelEl) lockLabelEl.classList.toggle("hidden", adminMode);
+      if (topUnlockBtn) topUnlockBtn.classList.toggle("hidden", adminMode);
+      bottomUnlockBtns.forEach(b => b.classList.toggle("hidden", adminMode));
+
+      const lockedByToggle = lockToggleEl ? lockToggleEl.checked : true;
+      const allUnlocked = adminMode || isItemUnlocked("ALL_BANK");
+      const effectiveLocked = !adminMode && lockedByToggle && !allUnlocked;
 
       const topBox = document.getElementById("studyTopUnlockBox");
       const badge = document.getElementById("studyUnlockStatusBadge");
-      if (topBox) topBox.classList.toggle("hidden", !lockedByToggle && allUnlocked);
+      if (topBox) topBox.classList.toggle("hidden", adminMode || (!lockedByToggle && allUnlocked));
       if (badge) {
         badge.textContent = effectiveLocked ? "Đang khóa" : "Đã mở khóa";
         badge.className = effectiveLocked ? "pill-status wait" : "pill-status done";
@@ -1915,6 +1947,11 @@
     // ========================================================
     function openAdminLogin() {
       stopTimer();
+      if (isAdminLoggedIn()) {
+        showSection("adminDashView");
+        renderAdminDashboard();
+        return;
+      }
       document.getElementById("adminErrBox").textContent = "";
       showSection("adminLoginView");
     }
@@ -1923,6 +1960,7 @@
       const u = (document.getElementById("adminUserInp").value || "").trim();
       const p = (document.getElementById("adminPassInp").value || "").trim();
       if (u === ADMIN_CREDENTIALS.user && p === ADMIN_CREDENTIALS.pass) {
+        setAdminLoggedIn(true);
         showSection("adminDashView");
         renderAdminDashboard();
       } else {
@@ -1978,7 +2016,13 @@
     }
 
     async function renderAdminDashboard() {
+      const syncBox = document.getElementById("adminSyncStatus");
       if (hasAppsScript()) {
+        if (syncBox) {
+          syncBox.style.background = "var(--blue-soft)";
+          syncBox.style.color = "var(--blue-dark)";
+          syncBox.textContent = "⏳ Đang tải dữ liệu sinh viên & yêu cầu mở khóa từ Google Sheets...";
+        }
         try {
           const remote = await callAppsScriptGet("action=getAdminData");
           if (remote && remote.ok) {
@@ -1997,8 +2041,25 @@
               });
               saveJson(STORE_KEYS.codes, curCodes);
             }
+            if (syncBox) {
+              syncBox.style.background = "var(--green-soft)";
+              syncBox.style.color = "var(--green-primary)";
+              syncBox.textContent = `✅ Đã đồng bộ dữ liệu trực tiếp từ Google Sheets (${new Date().toLocaleTimeString("vi-VN")}).`;
+            }
+          } else {
+            throw new Error((remote && remote.error) || "Phản hồi không hợp lệ từ Apps Script");
           }
-        } catch {}
+        } catch (err) {
+          if (syncBox) {
+            syncBox.style.background = "var(--danger-bg)";
+            syncBox.style.color = "var(--danger)";
+            syncBox.textContent = `❌ Không tải được dữ liệu từ Google Sheets (${err.message || err}). Hãy kiểm tra lại quyền truy cập Web App (Anyone) và link APPS_SCRIPT_URL.`;
+          }
+        }
+      } else if (syncBox) {
+        syncBox.style.background = "var(--warn-soft)";
+        syncBox.style.color = "var(--warn-amber)";
+        syncBox.textContent = "⚠️ Chưa dán link APPS_SCRIPT_URL trong file index.html — hiện chỉ hiển thị dữ liệu sinh viên làm bài trên cùng trình duyệt này.";
       }
 
       const stuMap = loadJson(STORE_KEYS.students, {});
